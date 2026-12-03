@@ -18,16 +18,6 @@ const HERO_COLORS = [
   { name: "Charbon", filter: "grayscale(1) brightness(0.8)", dot: "#3B3A38" },
 ];
 
-const RAYS_VIEWBOX = "0 0 1000 330";
-// Rayons fan-out style rétro : point de fuite derrière le vélo, gaps crème entre rayons
-const RAYS = [
-  "500,-90 20,330 165,330",
-  "500,-90 255,330 390,330",
-  "500,-90 445,330 645,330",
-  "500,-90 695,330 830,330",
-  "500,-90 915,330 1075,330",
-];
-
 function scrollToCollection() {
   document.getElementById("collection")?.scrollIntoView({ behavior: "smooth" });
 }
@@ -47,7 +37,6 @@ export function HeroVolt() {
   const bikeRotX = useTransform(smy, [-0.5, 0.5], [-3, 3]);
   const titleX = useTransform(smx, [-0.5, 0.5], [-10, 10]);
   const stripesX = useTransform(smx, [-0.5, 0.5], [10, -10]);
-  const raysX = useTransform(smx, [-0.5, 0.5], [-18, 18]);
   const thumbsY = useTransform(smy, [-0.5, 0.5], [-10, 10]);
 
   // Parallaxe scroll — transition immersive vers la collection
@@ -78,19 +67,6 @@ export function HeroVolt() {
         <div className="absolute inset-y-0 left-[37%] w-[17%] min-w-24 bg-volt-orange" />
         <div className="absolute inset-y-0 left-[62%] w-[3.5%] min-w-4 bg-volt-orange" />
       </motion.div>
-
-      {/* Rayons en perspective (fan-out) */}
-      <motion.svg
-        style={{ x: raysX, opacity: contentOpacity }}
-        viewBox={RAYS_VIEWBOX}
-        preserveAspectRatio="none"
-        aria-hidden="true"
-        className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[110%] h-[40%] z-[5]"
-      >
-        {RAYS.map((points, i) => (
-          <polygon key={i} points={points} fill="#E85D26" />
-        ))}
-      </motion.svg>
 
       {/* Titre géant */}
       <motion.h1
