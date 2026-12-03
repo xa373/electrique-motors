@@ -1,0 +1,68 @@
+🚀 Initializing Z-AI SDK...
+🔎 Searching images: "electric mountain bike full suspension side view product photo"
+✅ Got 8 images
+{
+  "success": true,
+  "query": "electric mountain bike full suspension side view product photo",
+  "count": 8,
+  "ranked": false,
+  "captioned_count": 0,
+  "results": [
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/1c20a5e18247.png",
+      "caption": "",
+      "source": "Himiway",
+      "original_width": "2000px",
+      "original_height": "1500px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b9621e3dc561.png",
+      "caption": "",
+      "source": "JasionBike",
+      "original_width": "1200px",
+      "original_height": "900px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4a4e35efa0fa.webp",
+      "caption": "",
+      "source": "Gleecycle",
+      "original_width": "1200px",
+      "original_height": "900px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b49fafb6f5e7.webp",
+      "caption": "",
+      "source": "PUJH E-Bike",
+      "original_width": "2000px",
+      "original_height": "2000px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/fd27d742abc9.jpg",
+      "caption": "",
+      "source": "Cyrusher E-bike",
+      "original_width": "2000px",
+      "original_height": "1333px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/a472661b7e6d.webp",
+      "caption": "",
+      "source": "PUJH E-Bike",
+      "original_width": "1254px",
+      "original_height": "1254px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d7cafba67aa9.jpg",
+      "caption": "",
+      "source": "Dirwin Bike",
+      "original_width": "1080px",
+      "original_height": "1080px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/1127c98a8a8b.jpg",
+      "caption": "",
+      "source": "FREY Bike",
+      "original_width": "2084px",
+      "original_height": "1399px"
+    }
+  ]
+}

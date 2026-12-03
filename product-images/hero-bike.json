@@ -1,0 +1,68 @@
+🚀 Initializing Z-AI SDK...
+🔎 Searching images: "sage green fat tire electric bike side view product photography plain background"
+✅ Got 8 images
+{
+  "success": true,
+  "query": "sage green fat tire electric bike side view product photography plain background",
+  "count": 8,
+  "ranked": false,
+  "captioned_count": 0,
+  "results": [
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/fa9137c2e795.jpg",
+      "caption": "",
+      "source": "Retrospec",
+      "original_width": "3000px",
+      "original_height": "3000px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/9f1d28917861.jpg",
+      "caption": "",
+      "source": "Retrospec",
+      "original_width": "1600px",
+      "original_height": "1600px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/7755a22047d4.jpg",
+      "caption": "",
+      "source": "Yelp",
+      "original_width": "1000px",
+      "original_height": "1000px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/e0b980705b8a.jpg",
+      "caption": "",
+      "source": "Ari Bikes",
+      "original_width": "1920px",
+      "original_height": "1182px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/75affe64b6cd.jpg",
+      "caption": "",
+      "source": "Segway",
+      "original_width": "1440px",
+      "original_height": "576px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/1da8e711db86.png",
+      "caption": "",
+      "source": "Glow Worm Electric Bikes",
+      "original_width": "1080px",
+      "original_height": "1080px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/6e4aa124bd5a.webp",
+      "caption": "",
+      "source": "Fiido EU",
+      "original_width": "1200px",
+      "original_height": "700px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/2469a341fadf.jpg",
+      "caption": "",
+      "source": "Ride + Glide",
+      "original_width": "1080px",
+      "original_height": "1080px"
+    }
+  ]
+}

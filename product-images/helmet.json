@@ -1,0 +1,54 @@
+🚀 Initializing Z-AI SDK...
+🔎 Searching images: "white matte bicycle helmet product photography studio"
+✅ Got 6 images
+{
+  "success": true,
+  "query": "white matte bicycle helmet product photography studio",
+  "count": 6,
+  "ranked": false,
+  "captioned_count": 0,
+  "results": [
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/49b693c10068.jpg",
+      "caption": "",
+      "source": "POC",
+      "original_width": "1200px",
+      "original_height": "1715px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/6637ac948551.jpg",
+      "caption": "",
+      "source": "The New York Times",
+      "original_width": "1024px",
+      "original_height": "768px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/a303431725eb.jpg",
+      "caption": "",
+      "source": "Pro-Tec Helmets",
+      "original_width": "2048px",
+      "original_height": "2048px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/fa9ececa2f7b.webp",
+      "caption": "",
+      "source": "Lumos Helmet",
+      "original_width": "1024px",
+      "original_height": "1024px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/ed36a5c4c42d.jpg",
+      "caption": "",
+      "source": "Distinct Designs",
+      "original_width": "1920px",
+      "original_height": "2880px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/5509ff0b6819.jpg",
+      "caption": "",
+      "source": "victgoal",
+      "original_width": "1200px",
+      "original_height": "1500px"
+    }
+  ]
+}

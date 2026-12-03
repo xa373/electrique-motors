@@ -1,0 +1,47 @@
+🚀 Initializing Z-AI SDK...
+🔎 Searching images: "metallic gray bike lock security product photo"
+✅ Got 5 images
+{
+  "success": true,
+  "query": "metallic gray bike lock security product photo",
+  "count": 5,
+  "ranked": false,
+  "captioned_count": 0,
+  "results": [
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/549a6db32c4f.jpg",
+      "caption": "",
+      "source": "Bruceshark",
+      "original_width": "1600px",
+      "original_height": "1600px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/9c1193c727de.jpg",
+      "caption": "",
+      "source": "Alibaba.com",
+      "original_width": "1500px",
+      "original_height": "1500px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/69c1c501326b.jpg",
+      "caption": "",
+      "source": "Bicycle Warehouse",
+      "original_width": "900px",
+      "original_height": "900px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b996be9f72b6.jpg",
+      "caption": "",
+      "source": "The Bikesmiths",
+      "original_width": "2000px",
+      "original_height": "2000px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/dfda913292f6.jpg",
+      "caption": "",
+      "source": "Primary Paradise",
+      "original_width": "1300px",
+      "original_height": "1300px"
+    }
+  ]
+}

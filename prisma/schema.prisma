@@ -1,0 +1,45 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Produits e-commerce (e-bikes & accessoires conformes UE)
+model Product {
+  id           String   @id @default(cuid())
+  slug         String   @unique
+  name         String
+  category     String // "fat" | "folding" | "accessory"
+  tagline      String
+  description  String
+  priceEur     Float
+  compareAtEur Float?
+  image        String
+  accentColor  String   @default("#E85D26")
+  motorPowerW  Int      @default(0)
+  maxSpeedKmh  Int      @default(0)
+  rangeKm      Int      @default(0)
+  batterySpec  String   @default("")
+  weightKg     Float    @default(0)
+  stock        Int      @default(10)
+  compliance   String   @default("[]") // JSON array: badges de conformite UE
+  specs        String   @default("[]") // JSON array: { label, value }
+  colors       String   @default("[]") // JSON array: { name, filter }
+  isHero       Boolean  @default(false)
+  createdAt    DateTime @default(now())
+}
+
+// Commandes
+model Order {
+  id        String   @id @default(cuid())
+  email     String
+  fullName  String
+  address   String
+  items     String // JSON snapshot des articles
+  totalEur  Float
+  status    String   @default("confirmed")
+  createdAt DateTime @default(now())
+}

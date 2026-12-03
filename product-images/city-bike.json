@@ -1,0 +1,68 @@
+🚀 Initializing Z-AI SDK...
+🔎 Searching images: "modern electric city commuter bike side view product photo white background"
+✅ Got 8 images
+{
+  "success": true,
+  "query": "modern electric city commuter bike side view product photo white background",
+  "count": 8,
+  "ranked": false,
+  "captioned_count": 0,
+  "results": [
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/922fc39db598.jpeg",
+      "caption": "",
+      "source": "GearJunkie",
+      "original_width": "2000px",
+      "original_height": "1333px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/26484a0c898a.jpg",
+      "caption": "",
+      "source": "The New York Times",
+      "original_width": "1024px",
+      "original_height": "768px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/75b731c7ad01.png",
+      "caption": "",
+      "source": "UTO Bikes",
+      "original_width": "1920px",
+      "original_height": "1200px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/399ca28f0b9d.jpg",
+      "caption": "",
+      "source": "Popular Science",
+      "original_width": "2000px",
+      "original_height": "1333px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/33ba7a706044.webp",
+      "caption": "",
+      "source": "Freego",
+      "original_width": "1500px",
+      "original_height": "1500px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/db40dfc2d82c.webp",
+      "caption": "",
+      "source": "EZ Rides",
+      "original_width": "936px",
+      "original_height": "936px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/1a59e398b288.jpg",
+      "caption": "",
+      "source": "Freego",
+      "original_width": "1500px",
+      "original_height": "1500px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/5bcc91e0251b.webp",
+      "caption": "",
+      "source": "Solar Scooters",
+      "original_width": "1080px",
+      "original_height": "1080px"
+    }
+  ]
+}

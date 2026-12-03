@@ -1,0 +1,68 @@
+🚀 Initializing Z-AI SDK...
+🔎 Searching images: "folding electric bike product photography white background"
+✅ Got 8 images
+{
+  "success": true,
+  "query": "folding electric bike product photography white background",
+  "count": 8,
+  "ranked": false,
+  "captioned_count": 0,
+  "results": [
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3d38a4d4b48c.webp",
+      "caption": "",
+      "source": "www.qualisports.us",
+      "original_width": "1920px",
+      "original_height": "860px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/e58225651578.webp",
+      "caption": "",
+      "source": "Fiido",
+      "original_width": "1000px",
+      "original_height": "1000px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/781ef1077ebe.png",
+      "caption": "",
+      "source": "Go4Emobility",
+      "original_width": "2000px",
+      "original_height": "2000px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/362743ec9d9c.webp",
+      "caption": "",
+      "source": "Fiido EU",
+      "original_width": "1000px",
+      "original_height": "1000px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/8a98c17e630c.jpg",
+      "caption": "",
+      "source": "mibike.net",
+      "original_width": "1080px",
+      "original_height": "1721px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/059e528b863f.png",
+      "caption": "",
+      "source": "Viribus Bikes",
+      "original_width": "1000px",
+      "original_height": "1000px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/14a0d1bdbccf.webp",
+      "caption": "",
+      "source": "Culture Ebikes",
+      "original_width": "2048px",
+      "original_height": "2048px"
+    },
+    {
+      "original_url": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/debd35e7d5ab.jpg",
+      "caption": "",
+      "source": "Gessato",
+      "original_width": "2000px",
+      "original_height": "1333px"
+    }
+  ]
+}
