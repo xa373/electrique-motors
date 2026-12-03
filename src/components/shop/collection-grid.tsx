@@ -112,22 +112,22 @@ function ProductCard({
           <div className="absolute top-3 left-3 flex gap-1.5">
             {product.motorPowerW > 0 ? (
               <span className="flex items-center gap-1 bg-volt-ink text-volt-cream text-[10px] font-bold tracking-wider px-2 py-1">
-                <Zap className="h-3 w-3 text-volt-orange" /> {product.motorPowerW} W
+                <Zap className="h-3 w-3 text-volt-emerald" /> {product.motorPowerW} W
               </span>
             ) : (
               <span className="flex items-center gap-1 bg-volt-ink text-volt-cream text-[10px] font-bold tracking-wider px-2 py-1">
-                <ShieldCheck className="h-3 w-3 text-volt-orange" /> CERTIFIÉ CE
+                <ShieldCheck className="h-3 w-3 text-volt-emerald" /> CERTIFIÉ CE
               </span>
             )}
             {product.maxSpeedKmh > 0 && (
-              <span className="flex items-center gap-1 bg-volt-orange text-white text-[10px] font-bold tracking-wider px-2 py-1">
+              <span className="flex items-center gap-1 bg-volt-emerald text-white text-[10px] font-bold tracking-wider px-2 py-1">
                 <Gauge className="h-3 w-3" /> {product.maxSpeedKmh} KM/H
               </span>
             )}
           </div>
 
           {product.compareAtEur && (
-            <span className="absolute top-3 right-3 bg-white border border-volt-ink/15 text-volt-orange-deep text-[10px] font-bold tracking-wider px-2 py-1">
+            <span className="absolute top-3 right-3 bg-white border border-volt-ink/15 text-volt-emerald-deep text-[10px] font-bold tracking-wider px-2 py-1">
               -{Math.round((1 - product.priceEur / product.compareAtEur) * 100)}%
             </span>
           )}
@@ -161,7 +161,7 @@ function ProductCard({
           </p>
 
           <div className="flex items-center gap-2 text-[11px] text-volt-smoke">
-            <ShieldCheck className="h-3.5 w-3.5 text-volt-orange shrink-0" />
+            <ShieldCheck className="h-3.5 w-3.5 text-volt-emerald shrink-0" />
             <span className="truncate">
               {product.compliance.slice(0, 2).map((c) => c.code).join(" · ")}
               {product.rangeKm > 0 && ` · ${product.rangeKm} km`}
@@ -181,7 +181,7 @@ function ProductCard({
             <button
               onClick={handleAdd}
               aria-label={`Ajouter ${product.name} au panier`}
-              className="flex items-center gap-1.5 bg-volt-orange text-white text-xs font-semibold uppercase tracking-widest px-4 py-2.5 hover:bg-volt-ink transition-colors"
+              className="flex items-center gap-1.5 bg-volt-emerald text-white text-xs font-semibold uppercase tracking-widest px-4 py-2.5 hover:bg-volt-ink transition-colors"
             >
               <Plus className="h-4 w-4" /> Ajouter
             </button>
@@ -247,7 +247,7 @@ export function CollectionGrid() {
           className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 md:mb-14"
         >
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.3em] text-volt-orange mb-3">
+            <p className="text-xs font-bold uppercase tracking-[0.3em] text-volt-emerald mb-3">
               02 — La Boutique
             </p>
             <h2 className="font-display uppercase text-volt-ink leading-[0.9] text-[clamp(2.6rem,6.5vw,5.5rem)]">

@@ -88,7 +88,7 @@ export function CartDrawer() {
             {/* En-tête */}
             <div className="flex items-center justify-between px-5 py-4 border-b border-volt-ink/10">
               <h2 className="font-display uppercase text-2xl text-volt-ink flex items-center gap-2.5">
-                <ShoppingBag className="h-5 w-5 text-volt-orange" />
+                <ShoppingBag className="h-5 w-5 text-volt-emerald" />
                 Panier
                 {items.length > 0 && (
                   <span className="text-sm text-volt-smoke font-sans font-medium">
@@ -99,7 +99,7 @@ export function CartDrawer() {
               <button
                 onClick={closeCart}
                 aria-label="Fermer le panier"
-                className="h-9 w-9 flex items-center justify-center bg-volt-ink text-volt-cream hover:bg-volt-orange transition-colors"
+                className="h-9 w-9 flex items-center justify-center bg-volt-ink text-volt-cream hover:bg-volt-emerald transition-colors"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -113,7 +113,7 @@ export function CartDrawer() {
                   animate={{ scale: 1, opacity: 1 }}
                   transition={{ type: "spring", stiffness: 220, damping: 14 }}
                 >
-                  <CheckCircle2 className="h-16 w-16 text-volt-orange" />
+                  <CheckCircle2 className="h-16 w-16 text-volt-emerald" />
                 </motion.span>
                 <p className="font-display uppercase text-3xl text-volt-ink">Merci !</p>
                 <p className="text-sm text-volt-smoke leading-relaxed">
@@ -129,7 +129,7 @@ export function CartDrawer() {
                     setLastOrder(null);
                     closeCart();
                   }}
-                  className="mt-2 bg-volt-ink text-volt-cream px-8 py-3 text-xs font-bold uppercase tracking-widest hover:bg-volt-orange transition-colors"
+                  className="mt-2 bg-volt-ink text-volt-cream px-8 py-3 text-xs font-bold uppercase tracking-widest hover:bg-volt-emerald transition-colors"
                 >
                   Continuer mes achats
                 </button>
@@ -146,7 +146,7 @@ export function CartDrawer() {
                 </p>
                 <button
                   onClick={closeCart}
-                  className="mt-2 bg-volt-orange text-white px-8 py-3 text-xs font-bold uppercase tracking-widest hover:bg-volt-ink transition-colors"
+                  className="mt-2 bg-volt-emerald text-white px-8 py-3 text-xs font-bold uppercase tracking-widest hover:bg-volt-ink transition-colors"
                 >
                   Voir la collection
                 </button>
@@ -157,22 +157,22 @@ export function CartDrawer() {
                 <div className="px-5 pt-4">
                   <div className="bg-volt-paper border border-volt-ink/10 p-3.5">
                     <p className="flex items-center gap-2 text-xs text-volt-ink mb-2">
-                      <Truck className="h-4 w-4 text-volt-orange" />
+                      <Truck className="h-4 w-4 text-volt-emerald" />
                       {missing > 0 ? (
                         <span>
                           Plus que{" "}
-                          <strong className="text-volt-orange-deep">{formatEur(missing)}</strong>{" "}
+                          <strong className="text-volt-emerald-deep">{formatEur(missing)}</strong>{" "}
                           pour la livraison offerte
                         </span>
                       ) : (
-                        <span className="font-semibold text-volt-orange-deep">
+                        <span className="font-semibold text-volt-emerald-deep">
                           Livraison offerte sur cette commande !
                         </span>
                       )}
                     </p>
                     <div className="h-1.5 w-full bg-volt-cream-deep overflow-hidden">
                       <motion.div
-                        className="h-full bg-volt-orange"
+                        className="h-full bg-volt-emerald"
                         animate={{ width: `${progress}%` }}
                         transition={{ type: "spring", stiffness: 90, damping: 20 }}
                       />
@@ -210,7 +210,7 @@ export function CartDrawer() {
                             <button
                               onClick={() => removeItem(item.slug)}
                               aria-label={`Retirer ${item.name}`}
-                              className="text-volt-smoke hover:text-volt-orange-deep transition-colors p-1"
+                              className="text-volt-smoke hover:text-volt-emerald-deep transition-colors p-1"
                             >
                               <Trash2 className="h-4 w-4" />
                             </button>
@@ -256,7 +256,7 @@ export function CartDrawer() {
                   </div>
                   <div className="flex justify-between text-sm">
                     <span className="text-volt-smoke">Livraison UE</span>
-                    <span className={shipping === 0 ? "font-bold text-volt-orange-deep" : "font-bold text-volt-ink"}>
+                    <span className={shipping === 0 ? "font-bold text-volt-emerald-deep" : "font-bold text-volt-ink"}>
                       {shipping === 0 ? "Offerte" : formatEur(shipping)}
                     </span>
                   </div>
@@ -267,7 +267,7 @@ export function CartDrawer() {
                     </span>
                   </div>
                   <p className="text-[10px] text-volt-smoke flex items-center gap-1">
-                    <ShieldCheck className="h-3 w-3 text-volt-orange" />
+                    <ShieldCheck className="h-3 w-3 text-volt-emerald" />
                     TVA 20 % incluse · Droit de rétractation 14 jours
                   </p>
 
@@ -279,7 +279,7 @@ export function CartDrawer() {
                       aria-label="Email"
                       value={form.email}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
-                      className="w-full h-11 px-4 bg-white border border-volt-ink/20 text-sm outline-none focus:border-volt-orange transition-colors"
+                      className="w-full h-11 px-4 bg-white border border-volt-ink/20 text-sm outline-none focus:border-volt-emerald transition-colors"
                     />
                     <input
                       type="text"
@@ -288,7 +288,7 @@ export function CartDrawer() {
                       aria-label="Nom complet"
                       value={form.fullName}
                       onChange={(e) => setForm({ ...form, fullName: e.target.value })}
-                      className="w-full h-11 px-4 bg-white border border-volt-ink/20 text-sm outline-none focus:border-volt-orange transition-colors"
+                      className="w-full h-11 px-4 bg-white border border-volt-ink/20 text-sm outline-none focus:border-volt-emerald transition-colors"
                     />
                     <input
                       type="text"
@@ -297,13 +297,13 @@ export function CartDrawer() {
                       aria-label="Adresse de livraison"
                       value={form.address}
                       onChange={(e) => setForm({ ...form, address: e.target.value })}
-                      className="w-full h-11 px-4 bg-white border border-volt-ink/20 text-sm outline-none focus:border-volt-orange transition-colors"
+                      className="w-full h-11 px-4 bg-white border border-volt-ink/20 text-sm outline-none focus:border-volt-emerald transition-colors"
                     />
                     {error && <p className="text-xs text-red-600">{error}</p>}
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="w-full flex items-center justify-center gap-2 bg-volt-orange text-white text-sm font-bold uppercase tracking-widest py-3.5 hover:bg-volt-ink transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+                      className="w-full flex items-center justify-center gap-2 bg-volt-emerald text-white text-sm font-bold uppercase tracking-widest py-3.5 hover:bg-volt-ink transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
                     >
                       {submitting ? (
                         <Loader2 className="h-4 w-4 animate-spin" />

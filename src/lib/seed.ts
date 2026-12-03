@@ -52,7 +52,7 @@ export async function seedProducts() {
       priceEur: 1899,
       compareAtEur: 2199,
       image: "/products/volt-rider-2.png",
-      accentColor: "#E85D26",
+      accentColor: "#2F6B5E",
       motorPowerW: 250,
       maxSpeedKmh: 25,
       rangeKm: 110,

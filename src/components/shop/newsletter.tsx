@@ -20,7 +20,7 @@ export function NewsletterSection() {
   }
 
   return (
-    <section className="relative py-16 md:py-24 px-4 md:px-10 bg-volt-orange overflow-hidden">
+    <section className="relative py-16 md:py-24 px-4 md:px-10 bg-volt-emerald overflow-hidden">
       <div
         aria-hidden="true"
         className="absolute -left-20 -bottom-32 w-[420px] h-[420px] rounded-full bg-white/10 blur-2xl"
@@ -50,7 +50,7 @@ export function NewsletterSection() {
 
         {done ? (
           <div className="flex items-center gap-3 bg-white text-volt-ink px-6 py-4 shadow-[6px_6px_0_0_#2B2A28]">
-            <span className="h-9 w-9 flex items-center justify-center bg-volt-orange text-white">
+            <span className="h-9 w-9 flex items-center justify-center bg-volt-emerald text-white">
               <Check className="h-5 w-5" strokeWidth={3} />
             </span>
             <div>

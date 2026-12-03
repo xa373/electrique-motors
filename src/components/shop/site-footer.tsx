@@ -31,7 +31,7 @@ export function SiteFooter() {
             <path
               d="M5 8 L14 25 L27 5"
               fill="none"
-              stroke="#E85D26"
+              stroke="#2F6B5E"
               strokeWidth="4.5"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -50,7 +50,7 @@ export function SiteFooter() {
 
         {COLUMNS.map((col) => (
           <nav key={col.title} aria-label={col.title}>
-            <h3 className="text-[11px] font-bold uppercase tracking-[0.25em] text-volt-orange mb-4">
+            <h3 className="text-[11px] font-bold uppercase tracking-[0.25em] text-volt-emerald mb-4">
               {col.title}
             </h3>
             <ul className="space-y-2.5">
@@ -76,7 +76,7 @@ export function SiteFooter() {
             Confidentialité · Cookies
           </p>
           <p className="flex items-center gap-2 text-[11px] font-semibold text-volt-cream/70 order-1 md:order-2">
-            <span className="h-2 w-2 rounded-full bg-volt-orange animate-pulse" />
+            <span className="h-2 w-2 rounded-full bg-volt-emerald animate-pulse" />
             Conforme EN 15194 — Livraison Europe
           </p>
         </div>

@@ -32,8 +32,9 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Volt Mobility B.V." }],
   openGraph: {
-    title: "VOLT — VOLT RIDER 2",
-    description: "Le fat bike électrique iconique, certifié pour l'Europe.",
+    title: "VOLT — VOLT URBAN FOLD",
+    description:
+      "Le vélo pliant électrique fat 20\" style café racer, certifié EPAC pour l'Europe.",
     siteName: "VOLT",
     type: "website",
     locale: "fr_FR",

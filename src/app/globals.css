@@ -9,11 +9,13 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-display: var(--font-anton), "Arial Narrow", sans-serif;
-  --color-volt-cream: #eae5dc;
-  --color-volt-cream-deep: #ddd6c9;
-  --color-volt-paper: #f5f2ec;
-  --color-volt-orange: #e85d26;
-  --color-volt-orange-deep: #c74a1a;
+  --color-volt-cream: #fdfdfc;
+  --color-volt-cream-deep: #edf0ea;
+  --color-volt-paper: #f7f9f6;
+  --color-volt-emerald: #2f6b5e;
+  --color-volt-emerald-deep: #1e4a3f;
+  --color-volt-emerald-soft: #7ba08f;
+  --color-volt-mint: #dfece6;
   --color-volt-ink: #2b2a28;
   --color-volt-smoke: #6e6b64;
   --color-volt-sage: #9ca98b;
@@ -132,7 +134,7 @@
     scroll-behavior: smooth;
   }
   ::selection {
-    background: var(--color-volt-orange);
+    background: var(--color-volt-emerald);
     color: #fff;
   }
 }
@@ -169,7 +171,7 @@
   border-radius: 999px;
 }
 .volt-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: var(--color-volt-orange);
+  background: var(--color-volt-emerald);
 }
 
 .dark .volt-scrollbar::-webkit-scrollbar-track {

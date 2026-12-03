@@ -16,7 +16,7 @@ export function MarqueeStrip() {
   return (
     <div
       aria-hidden="true"
-      className="relative z-10 w-full overflow-hidden bg-volt-orange py-3 border-y border-volt-ink/10"
+      className="relative z-10 w-full overflow-hidden bg-volt-emerald py-3 border-y border-volt-ink/10"
     >
       <div className="volt-marquee-track flex w-max items-center gap-8 whitespace-nowrap">
         {[0, 1].map((half) => (

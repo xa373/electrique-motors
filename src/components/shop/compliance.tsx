@@ -69,7 +69,7 @@ export function ComplianceSection() {
           transition={{ type: "spring", stiffness: 90, damping: 18 }}
           className="mb-12 md:mb-16"
         >
-          <p className="text-xs font-bold uppercase tracking-[0.3em] text-volt-orange mb-3">
+          <p className="text-xs font-bold uppercase tracking-[0.3em] text-volt-emerald mb-3">
             04 — Conformité européenne
           </p>
           <h2 className="font-display uppercase text-volt-ink leading-[0.9] text-[clamp(2.6rem,6.5vw,5.5rem)] max-w-4xl">
@@ -94,10 +94,10 @@ export function ComplianceSection() {
               viewport={{ once: true, margin: "-40px" }}
               transition={{ delay: (i % 4) * 0.07, type: "spring", stiffness: 100, damping: 18 }}
               whileHover={{ y: -6, transition: { type: "spring", stiffness: 300 } }}
-              className="group bg-volt-paper border border-volt-ink/10 p-5 md:p-6 hover:shadow-[8px_8px_0_0_#E85D26] transition-shadow duration-300"
+              className="group bg-volt-paper border border-volt-ink/10 p-5 md:p-6 hover:shadow-[8px_8px_0_0_#2F6B5E] transition-shadow duration-300"
             >
               <div className="flex items-center gap-2.5 mb-3">
-                <span className="h-10 w-10 flex items-center justify-center bg-volt-ink text-volt-cream group-hover:bg-volt-orange transition-colors">
+                <span className="h-10 w-10 flex items-center justify-center bg-volt-ink text-volt-cream group-hover:bg-volt-emerald transition-colors">
                   <n.icon className="h-5 w-5" />
                 </span>
                 <h3 className="font-display uppercase text-lg text-volt-ink tracking-wide">
@@ -120,7 +120,7 @@ export function ComplianceSection() {
           <div
             aria-hidden="true"
             className="absolute -right-16 -top-24 w-72 h-72 rounded-full opacity-20 blur-2xl"
-            style={{ background: "#E85D26" }}
+            style={{ background: "#2F6B5E" }}
           />
           <p className="font-display uppercase text-2xl md:text-3xl leading-tight shrink-0">
             Garantie légale
@@ -133,7 +133,7 @@ export function ComplianceSection() {
             Batteries couvertes 2 ans / 1 000 cycles de charge. Service
             après-vente en français, anglais et néerlandais.
           </p>
-          <span className="md:ml-auto shrink-0 font-display uppercase tracking-widest text-volt-orange text-lg">
+          <span className="md:ml-auto shrink-0 font-display uppercase tracking-widest text-volt-emerald text-lg">
             CE · EN 15194 · ISO 4210
           </span>
         </motion.div>

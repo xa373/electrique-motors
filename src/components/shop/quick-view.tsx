@@ -65,7 +65,7 @@ export function QuickView({ product, onClose }: { product: Product; onClose: () 
         <button
           onClick={onClose}
           aria-label="Fermer l'aperçu"
-          className="absolute top-4 right-4 z-20 h-9 w-9 flex items-center justify-center bg-volt-ink text-volt-cream hover:bg-volt-orange transition-colors"
+          className="absolute top-4 right-4 z-20 h-9 w-9 flex items-center justify-center bg-volt-ink text-volt-cream hover:bg-volt-emerald transition-colors"
         >
           <X className="h-4 w-4" />
         </button>
@@ -124,7 +124,7 @@ export function QuickView({ product, onClose }: { product: Product; onClose: () 
           {/* Infos */}
           <div className="p-6 md:p-8 flex flex-col gap-4">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-volt-orange mb-2">
+              <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-volt-emerald mb-2">
                 {product.category === "accessory" ? "Accessoire certifié" : "E-Bike certifié EPAC"}
               </p>
               <h3 className="font-display uppercase text-3xl md:text-4xl text-volt-ink leading-[0.95]">
@@ -157,7 +157,7 @@ export function QuickView({ product, onClose }: { product: Product; onClose: () 
                     key={s.label}
                     className="bg-volt-paper border border-volt-ink/10 px-3 py-2.5 text-center"
                   >
-                    <s.icon className="h-4 w-4 text-volt-orange mx-auto mb-1" />
+                    <s.icon className="h-4 w-4 text-volt-emerald mx-auto mb-1" />
                     <p className="text-sm font-bold text-volt-ink leading-none">{s.value}</p>
                     <p className="text-[10px] text-volt-smoke mt-1">{s.label}</p>
                   </div>
@@ -193,7 +193,7 @@ export function QuickView({ product, onClose }: { product: Product; onClose: () 
                   title={c.detail}
                   className="flex items-center gap-1 bg-volt-sage/25 border border-volt-sage/50 text-volt-ink text-[10px] font-bold tracking-wide px-2 py-1"
                 >
-                  <Check className="h-3 w-3 text-volt-orange" strokeWidth={3} />
+                  <Check className="h-3 w-3 text-volt-emerald" strokeWidth={3} />
                   {c.code}
                 </span>
               ))}
@@ -220,7 +220,7 @@ export function QuickView({ product, onClose }: { product: Product; onClose: () 
               </div>
               <button
                 onClick={handleAdd}
-                className="flex-1 flex items-center justify-center gap-2 bg-volt-ink text-volt-cream text-sm font-semibold uppercase tracking-widest py-3.5 hover:bg-volt-orange transition-colors"
+                className="flex-1 flex items-center justify-center gap-2 bg-volt-ink text-volt-cream text-sm font-semibold uppercase tracking-widest py-3.5 hover:bg-volt-emerald transition-colors"
               >
                 <ShoppingBag className="h-4 w-4" />
                 Ajouter — {formatEur(product.priceEur * qty)}
@@ -228,7 +228,7 @@ export function QuickView({ product, onClose }: { product: Product; onClose: () 
             </div>
 
             <p className="flex items-center gap-1.5 text-[11px] text-volt-smoke">
-              <ShieldCheck className="h-3.5 w-3.5 text-volt-orange" />
+              <ShieldCheck className="h-3.5 w-3.5 text-volt-emerald" />
               Garantie légale 2 ans · Retours 14 jours · Livraison offerte dès 499 €
             </p>
           </div>

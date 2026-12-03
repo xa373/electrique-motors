@@ -18,7 +18,7 @@ function VoltLogo() {
       <path
         d="M5 8 L14 25 L27 5"
         fill="none"
-        stroke="#E85D26"
+        stroke="#2F6B5E"
         strokeWidth="4.5"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -71,7 +71,7 @@ export function SiteNav() {
                 <li key={link.label}>
                   <a
                     href={link.href}
-                    className="text-[13px] font-medium text-volt-ink/80 hover:text-volt-orange transition-colors tracking-wide"
+                    className="text-[13px] font-medium text-volt-ink/80 hover:text-volt-emerald transition-colors tracking-wide"
                   >
                     {link.label}
                   </a>
@@ -94,28 +94,28 @@ export function SiteNav() {
             <a
               href="#"
               aria-label="Instagram"
-              className="hidden sm:inline-flex h-8 w-8 items-center justify-center text-volt-ink/70 hover:text-volt-orange transition-colors"
+              className="hidden sm:inline-flex h-8 w-8 items-center justify-center text-volt-ink/70 hover:text-volt-emerald transition-colors"
             >
               <Instagram className="h-[17px] w-[17px]" />
             </a>
             <a
               href="#"
               aria-label="Dribbble"
-              className="hidden sm:inline-flex h-8 w-8 items-center justify-center text-volt-ink/70 hover:text-volt-orange transition-colors"
+              className="hidden sm:inline-flex h-8 w-8 items-center justify-center text-volt-ink/70 hover:text-volt-emerald transition-colors"
             >
               <Dribbble className="h-[17px] w-[17px]" />
             </a>
             <a
               href="#"
               aria-label="Email"
-              className="hidden sm:inline-flex h-8 w-8 items-center justify-center text-volt-ink/70 hover:text-volt-orange transition-colors"
+              className="hidden sm:inline-flex h-8 w-8 items-center justify-center text-volt-ink/70 hover:text-volt-emerald transition-colors"
             >
               <Mail className="h-[17px] w-[17px]" />
             </a>
             <button
               onClick={openCart}
               aria-label={`Panier — ${count} article(s)`}
-              className="relative ml-1 inline-flex h-10 w-10 items-center justify-center bg-volt-ink text-volt-cream hover:bg-volt-orange transition-colors"
+              className="relative ml-1 inline-flex h-10 w-10 items-center justify-center bg-volt-ink text-volt-cream hover:bg-volt-emerald transition-colors"
             >
               <ShoppingBag className="h-[18px] w-[18px]" />
               {count > 0 && (
@@ -124,7 +124,7 @@ export function SiteNav() {
                   initial={{ scale: 0.5 }}
                   animate={{ scale: 1 }}
                   transition={{ type: "spring", stiffness: 400, damping: 15 }}
-                  className="absolute -top-1.5 -right-1.5 h-5 min-w-5 px-1 rounded-full bg-volt-orange text-white text-[10px] font-bold flex items-center justify-center border-2 border-volt-cream"
+                  className="absolute -top-1.5 -right-1.5 h-5 min-w-5 px-1 rounded-full bg-volt-emerald text-white text-[10px] font-bold flex items-center justify-center border-2 border-volt-cream"
                 >
                   {count}
                 </motion.span>
@@ -158,7 +158,7 @@ export function SiteNav() {
                 <a
                   href={link.href}
                   onClick={() => setMenuOpen(false)}
-                  className="block py-3 font-display text-4xl uppercase text-volt-cream hover:text-volt-orange transition-colors"
+                  className="block py-3 font-display text-4xl uppercase text-volt-cream hover:text-volt-emerald transition-colors"
                 >
                   {link.label}
                 </a>
