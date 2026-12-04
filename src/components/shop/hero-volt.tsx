@@ -41,12 +41,12 @@ function HeroBackdrop() {
       className="absolute inset-0 h-full w-full"
       aria-hidden="true"
     >
-      {/* Rayon large gauche (continuation de la bande 1) */}
-      <polygon points="452,681 18,927 588,927" fill={RED} />
-      {/* Rayon étroit central */}
-      <polygon points="660,760 711,927 761,927" fill={RED} />
-      {/* Rayon large droit */}
-      <polygon points="839,703 914,927 1650,927" fill={RED} />
+      {/* Rayon gauche : prolongement exact de la bande 1 (bord haut = bord bas
+          de la bande, 491→617 à y=760, avec 2 px de recouvrement), éventail
+          symétrique vers le coin bas-gauche (hors cadre volontairement). */}
+      <polygon points="-424,927 491,758 617,758 359,927" fill={RED} />
+      {/* Rayon droit : miroir du rayon gauche autour de x = 636,5 (axe des bandes) */}
+      <polygon points="656,758 782,758 1697,927 914,927" fill={RED} />
       {/* Bandes verticales */}
       <rect x="491" y="0" width="126" height="760" fill={RED} />
       <rect x="656" y="0" width="126" height="760" fill={RED} />
@@ -207,7 +207,7 @@ export function HeroVolt() {
             >
               <Image
                 src="/products/rider2-cut.png"
-                alt="VOLT RIDER 2 — fat bike électrique vert sauge, vue trois-quarts arrière"
+                alt="Fat bike électrique vert sauge Électrique Motors, vue trois-quarts arrière"
                 fill
                 priority
                 sizes="(max-width: 768px) 94vw, 900px"

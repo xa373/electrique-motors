@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "ÉlectriqueMotors" }],
   openGraph: {
-    title: "ÉlectriqueMotors — VOLT RIDER 2",
+    title: "ÉlectriqueMotors — Fat bikes conformes aux normes européennes",
     description:
       "Le fat bike électrique vert sauge, certifié EPAC pour l'Europe. Moteur 250 W, assistance 25 km/h, EN 15194.",
     siteName: "ÉlectriqueMotors",
