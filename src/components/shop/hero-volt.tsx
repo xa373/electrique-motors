@@ -61,13 +61,13 @@ function TitleFace({ color }: { color: string }) {
       className="w-full whitespace-nowrap text-center font-display uppercase"
       style={{
         color,
-        fontSize: "13.4vw",
+        fontSize: "9vw",
         lineHeight: 1,
         letterSpacing: "0.005em",
         transform: "scaleX(1.45)",
       }}
     >
-      Volt Rider 2
+      Électrique Motors
     </div>
   );
 }
@@ -112,7 +112,7 @@ export function HeroVolt() {
     <section
       ref={sectionRef}
       onMouseMove={handleMouseMove}
-      aria-label="VOLT RIDER 2 — fat bike électrique phare, certifié EPAC"
+      aria-label="ÉlectriqueMotors — fat bike électrique phare, certifié EPAC"
       className="relative h-[100svh] min-h-[560px] w-full overflow-hidden select-none"
       style={{ background: BLACK }}
     >
@@ -140,7 +140,7 @@ export function HeroVolt() {
         <motion.div
           role="heading"
           aria-level={1}
-          aria-label="Volt Rider 2"
+          aria-label="Électrique Motors"
           initial={{ y: 90, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ type: "spring", stiffness: 90, damping: 18, delay: 0.15 }}
@@ -173,17 +173,18 @@ export function HeroVolt() {
       {/* Ombre de contact sous les roues */}
       <div
         aria-hidden="true"
-        className="absolute z-[15] left-[50.25%] -translate-x-1/2 bottom-0 h-4 w-[34%] rounded-[100%] bg-black/70 blur-md"
+        style={{ bottom: "2%" }}
+        className="absolute z-[15] left-[50.25%] -translate-x-1/2 h-4 w-[34%] rounded-[100%] bg-black/70 blur-md"
       />
 
       {/* Vélo détouré — ancré au sol, parallaxe + zoom galerie */}
       <motion.div
         style={
           mounted
-            ? { x: bikeX, y: bikeScrollY, opacity: contentOpacity }
-            : { x: 0, y: 0, opacity: 1 }
+            ? { x: bikeX, y: bikeScrollY, opacity: contentOpacity, bottom: "3%", height: "86%" }
+            : { x: 0, y: 0, opacity: 1, bottom: "3%", height: "86%" }
         }
-        className="absolute z-20 bottom-0 left-[50.25%] -translate-x-1/2 h-[88%] md:h-[89%] w-[94%] md:w-auto flex items-end justify-center"
+        className="absolute z-20 left-[50.25%] -translate-x-1/2 w-[94%] md:w-auto flex items-end justify-center"
       >
         <motion.div
           initial={{ x: 140, opacity: 0 }}
