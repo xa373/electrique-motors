@@ -15,9 +15,9 @@ const RED = "#FD454C";
 const CREAM = "#F6F4EF";
 const BLACK = "#060606";
 
-/* Bandes verticales : x 491→617 et 656→782 (en % pour le clip knockout) */
-const STRIPE_1 = { left: 28.93, right: 36.36 };
-const STRIPE_2 = { left: 38.66, right: 46.08 };
+/* Bandes verticales élargies : x 441→617 et 656→832 (en % pour le clip knockout) */
+const STRIPE_1 = { left: 25.99, right: 36.36 };
+const STRIPE_2 = { left: 38.66, right: 49.03 };
 
 const emptySubscribe = () => () => {};
 
@@ -42,14 +42,14 @@ function HeroBackdrop() {
       aria-hidden="true"
     >
       {/* Rayon gauche : prolongement exact de la bande 1 (bord haut = bord bas
-          de la bande, 491→617 à y=760, avec 2 px de recouvrement), éventail
-          symétrique vers le coin bas-gauche (hors cadre volontairement). */}
-      <polygon points="-424,927 491,758 617,758 359,927" fill={RED} />
+          de la bande, 441→617 à y=760, avec 2 px de recouvrement), éventail
+          élargi vers le coin bas-gauche (hors cadre volontairement). */}
+      <polygon points="-424,927 441,758 617,758 470,927" fill={RED} />
       {/* Rayon droit : miroir du rayon gauche autour de x = 636,5 (axe des bandes) */}
-      <polygon points="656,758 782,758 1697,927 914,927" fill={RED} />
-      {/* Bandes verticales */}
-      <rect x="491" y="0" width="126" height="760" fill={RED} />
-      <rect x="656" y="0" width="126" height="760" fill={RED} />
+      <polygon points="656,758 832,758 1697,927 803,927" fill={RED} />
+      {/* Bandes verticales élargies (176 px, bords intérieurs inchangés) */}
+      <rect x="441" y="0" width="176" height="760" fill={RED} />
+      <rect x="656" y="0" width="176" height="760" fill={RED} />
     </svg>
   );
 }
