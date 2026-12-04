@@ -6,8 +6,9 @@ import { Menu, Search, ShoppingBag, User, X } from "lucide-react";
 import { toast } from "sonner";
 import { useCart } from "@/store/cart-store";
 
-/* Navigation marque ÉlectriqueMotors — fond noir, texte crème,
-   check rouge au centre + wordmark, icônes carrées à droite.     */
+/* Navigation ÉlectriqueMotors — fond noir, texte crème, liens à gauche,
+   icônes carrées à droite. Sans wordmark dans l'entête : le grand titre
+   du héros incarne la marque. Le check+wordmark reste dans le menu mobile. */
 
 const LINKS = [
   { label: "E-Bikes", href: "#collection" },
@@ -95,13 +96,9 @@ export function SiteNav() {
             </ul>
           </div>
 
-          {/* Centre : marque ÉlectriqueMotors */}
-          <a
-            href="#top"
-            aria-label="ÉlectriqueMotors — retour en haut"
-            className="absolute left-1/2 -translate-x-1/2"
-          >
-            <BrandMark />
+          {/* Centre : lien d'accueil masqué (titre de marque retiré de l'entête) */}
+          <a href="#top" className="sr-only">
+            ÉlectriqueMotors — retour en haut
           </a>
 
           {/* Droite : icônes carrées */}
