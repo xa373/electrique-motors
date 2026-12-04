@@ -94,7 +94,7 @@ export function ComplianceSection() {
               viewport={{ once: true, margin: "-40px" }}
               transition={{ delay: (i % 4) * 0.07, type: "spring", stiffness: 100, damping: 18 }}
               whileHover={{ y: -6, transition: { type: "spring", stiffness: 300 } }}
-              className="group bg-volt-paper border border-volt-ink/10 p-5 md:p-6 hover:shadow-[8px_8px_0_0_#2F6B5E] transition-shadow duration-300"
+              className="group bg-volt-paper border border-volt-ink/10 p-5 md:p-6 hover:shadow-[8px_8px_0_0_#FD454C] transition-shadow duration-300"
             >
               <div className="flex items-center gap-2.5 mb-3">
                 <span className="h-10 w-10 flex items-center justify-center bg-volt-ink text-volt-cream group-hover:bg-volt-emerald transition-colors">
@@ -120,7 +120,7 @@ export function ComplianceSection() {
           <div
             aria-hidden="true"
             className="absolute -right-16 -top-24 w-72 h-72 rounded-full opacity-20 blur-2xl"
-            style={{ background: "#2F6B5E" }}
+            style={{ background: "#FD454C" }}
           />
           <p className="font-display uppercase text-2xl md:text-3xl leading-tight shrink-0">
             Garantie légale

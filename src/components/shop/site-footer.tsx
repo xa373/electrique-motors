@@ -31,7 +31,7 @@ export function SiteFooter() {
             <path
               d="M5 8 L14 25 L27 5"
               fill="none"
-              stroke="#2F6B5E"
+              stroke="#ED5A28"
               strokeWidth="4.5"
               strokeLinecap="round"
               strokeLinejoin="round"

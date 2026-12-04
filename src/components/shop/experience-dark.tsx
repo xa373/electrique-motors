@@ -35,7 +35,7 @@ export function ExperienceDark() {
             className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] rounded-full opacity-25 blur-[120px]"
             style={{
               background:
-                "radial-gradient(circle, #2F6B5E 0%, rgba(47,107,94,0.35) 45%, transparent 70%)",
+                "radial-gradient(circle, #FD454C 0%, rgba(253,69,76,0.3) 45%, transparent 70%)",
             }}
           />
 
@@ -43,7 +43,7 @@ export function ExperienceDark() {
             style={{ rotateX, scale, opacity, transformPerspective: 1100 }}
             className="relative z-10 w-[min(88vw,980px)] aspect-[16/10] md:aspect-[2/1]"
           >
-            <div className="absolute inset-0 border border-volt-cream/15 shadow-[0_60px_120px_-40px_rgba(47,107,94,0.35)] overflow-hidden">
+            <div className="absolute inset-0 border border-volt-cream/15 shadow-[0_60px_120px_-40px_rgba(253,69,76,0.3)] overflow-hidden">
               <Image
                 src="/products/experience-dark.jpg"
                 alt="Volt Urban Fold — vélo pliant électrique de nuit en ville"

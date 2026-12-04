@@ -1,397 +1,278 @@
 "use client";
 
 import Image from "next/image";
-import { Fragment, useRef, useState, useSyncExternalStore } from "react";
-import {
-  motion,
-  useMotionValue,
-  useScroll,
-  useSpring,
-  useTransform,
-} from "framer-motion";
-import { ArrowDownRight, Check, Plus, ShieldCheck, Zap } from "lucide-react";
-import { toast } from "sonner";
-import { useCart } from "@/store/cart-store";
+import { useRef, useState, useSyncExternalStore } from "react";
+import { motion, useMotionValue, useScroll, useSpring, useTransform } from "framer-motion";
 
-/* Finitions du vélo — le vert émeraude est la couleur d'origine */
-const HERO_COLORS = [
-  { name: "Émeraude", filter: "none", dot: "#2F6B5E" },
-  { name: "Charbon", filter: "grayscale(1) brightness(0.82)", dot: "#3B3A38" },
-  { name: "Gris perle", filter: "saturate(0.25) brightness(1.1)", dot: "#B9BDB4" },
-];
+/* ------------------------------------------------------------------ */
+/* Reproduction exacte de la référence : fond noir, deux bandes rouges */
+/* verticales + rayons en perspective, titre géant knockout, vélo      */
+/* détouré, bouton "Shop now", 3 vignettes blanches.                   */
+/* Géométrie relevée au pixel sur la maquette 1697 × 927.              */
+/* ------------------------------------------------------------------ */
 
-const PRODUCT = {
-  slug: "volt-urban-fold",
-  name: "VOLT URBAN FOLD",
-  tagline: 'Pliant fat 20" style café racer. Le grit de la ville, le confort en plus.',
-  description:
-    'Le VOLT URBAN FOLD marie l\'esprit café racer aux pneus fat 20" x 4.0". Moteur 250 W nominal, assistance coupée à 25 km/h conformément à la norme européenne EN 15194, batterie 48 V / 10.4 Ah certifiée UN 38.3 pour 70 km d\'autonomie. Suspension avant + selle Bumper, pliage rapide du guidon. Freins à disque hydrauliques et éclairage LED homologué.',
-  priceEur: 1099,
-  image: "/products/urban-fold.png",
-};
+const RED = "#FD454C";
+const CREAM = "#F6F4EF";
+const BLACK = "#060606";
 
-const STATS = [
-  { value: "250 W", label: "Moteur nominal" },
-  { value: "70 km", label: "Autonomie" },
-  { value: "48/72 h", label: "Expédition UE" },
-];
+/* Bandes verticales : x 491→617 et 656→782 (en % pour le clip knockout) */
+const STRIPE_1 = { left: 28.93, right: 36.36 };
+const STRIPE_2 = { left: 38.66, right: 46.08 };
 
-const COMPLIANCE_CHIPS = ["EN 15194", "UN 38.3", "CE", "EPAC"];
+const emptySubscribe = () => () => {};
+
+/* Vues galerie : zoom respiration Figma sur la même photo produit */
+const VIEWS = [
+  { id: "full", label: "Vue complète", scale: 1, origin: "50% 50%" },
+  { id: "rear", label: "Moteur & roue arrière", scale: 1.85, origin: "26% 64%" },
+  { id: "front", label: "Direction & fourche", scale: 1.65, origin: "74% 38%" },
+] as const;
 
 function scrollToCollection() {
   document.getElementById("collection")?.scrollIntoView({ behavior: "smooth" });
 }
 
-/**
- * Lignes vertes aux couleurs du vélo — perspective à un point de fuite
- * situé sous le pédalier (800, 745) dans un viewBox 1600 × 900.
- */
-function PerspectiveLines() {
+/* Fond vectoriel : bandes + rayons, étiré sur tout le hero */
+function HeroBackdrop() {
   return (
     <svg
-      viewBox="0 0 1600 900"
-      preserveAspectRatio="xMidYMid slice"
-      className="h-full w-full"
+      viewBox="0 0 1697 927"
+      preserveAspectRatio="none"
+      className="absolute inset-0 h-full w-full"
       aria-hidden="true"
     >
-      {/* Bandes vertes convergeant vers le point de fuite */}
-      <polygon points="180,0 430,0 796,745 782,745" fill="#2F6B5E" opacity="0.9" />
-      <polygon points="28,0 120,0 779,745 771,745" fill="#7BA08F" opacity="0.5" />
-      <polygon points="702,0 742,0 803,745 800,745" fill="#2F6B5E" opacity="0.6" />
-      <polygon points="1170,0 1420,0 818,745 804,745" fill="#2F6B5E" opacity="0.9" />
-      <polygon points="1480,0 1572,0 829,745 821,745" fill="#7BA08F" opacity="0.5" />
-
-      {/* Rayons au sol divergents */}
-      <g stroke="#2F6B5E" strokeWidth="2" opacity="0.3">
-        <line x1="800" y1="745" x2="-120" y2="900" />
-        <line x1="800" y1="745" x2="200" y2="900" />
-        <line x1="800" y1="745" x2="470" y2="900" />
-        <line x1="800" y1="745" x2="800" y2="900" />
-        <line x1="800" y1="745" x2="1130" y2="900" />
-        <line x1="800" y1="745" x2="1400" y2="900" />
-        <line x1="800" y1="745" x2="1720" y2="900" />
-      </g>
-
-      {/* Lignes horizontales du sol — resserrées vers l'horizon */}
-      <g stroke="#2F6B5E" strokeWidth="2" opacity="0.25">
-        <line x1="610" y1="769" x2="990" y2="769" />
-        <line x1="430" y1="803" x2="1170" y2="803" />
-        <line x1="160" y1="850" x2="1440" y2="850" />
-        <line x1="-60" y1="902" x2="1660" y2="902" />
-      </g>
+      {/* Rayon large gauche (continuation de la bande 1) */}
+      <polygon points="452,681 18,927 588,927" fill={RED} />
+      {/* Rayon étroit central */}
+      <polygon points="660,760 711,927 761,927" fill={RED} />
+      {/* Rayon large droit */}
+      <polygon points="839,703 914,927 1650,927" fill={RED} />
+      {/* Bandes verticales */}
+      <rect x="491" y="0" width="126" height="760" fill={RED} />
+      <rect x="656" y="0" width="126" height="760" fill={RED} />
     </svg>
   );
 }
 
-const emptySubscribe = () => () => {};
+/* Le titre — rendu 3 fois : crème, puis noir clippé sur chaque bande */
+function TitleFace({ color }: { color: string }) {
+  return (
+    <div
+      className="w-full whitespace-nowrap text-center font-display uppercase"
+      style={{
+        color,
+        fontSize: "13.4vw",
+        lineHeight: 1,
+        letterSpacing: "0.005em",
+        transform: "scaleX(1.45)",
+      }}
+    >
+      Volt Rider 2
+    </div>
+  );
+}
 
 export function HeroVolt() {
-  const [colorIndex, setColorIndex] = useState(0);
-  // Détecte le montage côté client sans effet — évite tout écart d'hydratation
-  // : les styles pilotés par le scroll ne sont appliqués qu'après hydratation.
   const mounted = useSyncExternalStore(
     emptySubscribe,
     () => true,
     () => false
   );
   const sectionRef = useRef<HTMLElement>(null);
-  const addItem = useCart((s) => s.addItem);
+  const [view, setView] = useState(0);
 
-  // Parallaxe souris — style prototype Figma
+  /* Parallaxe souris — ressenti prototype Figma */
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
   const smx = useSpring(mouseX, { stiffness: 55, damping: 18 });
   const smy = useSpring(mouseY, { stiffness: 55, damping: 18 });
 
-  const bikeX = useTransform(smx, [-0.5, 0.5], [-16, 16]);
-  const bikeRotY = useTransform(smx, [-0.5, 0.5], [5, -5]);
-  const bikeRotX = useTransform(smy, [-0.5, 0.5], [-3, 3]);
-  const titleX = useTransform(smx, [-0.5, 0.5], [-10, 10]);
-  const linesX = useTransform(smx, [-0.5, 0.5], [12, -12]);
-  const thumbsY = useTransform(smy, [-0.5, 0.5], [-10, 10]);
+  const bikeX = useTransform(smx, [-0.5, 0.5], [-14, 14]);
+  const titleX = useTransform(smx, [-0.5, 0.5], [8, -8]);
+  const thumbsY = useTransform(smy, [-0.5, 0.5], [-8, 8]);
+  const backdropX = useTransform(smx, [-0.5, 0.5], [10, -10]);
 
-  // Parallaxe scroll — transition immersive vers la collection
+  /* Parallaxe scroll — sortie immersive vers la boutique */
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start start", "end start"],
   });
-  const titleScrollY = useTransform(scrollYProgress, [0, 1], [0, -110]);
-  const bikeScrollY = useTransform(scrollYProgress, [0, 1], [0, 130]);
-  const bikeScrollScale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
+  const titleScrollY = useTransform(scrollYProgress, [0, 1], [0, -120]);
+  const bikeScrollY = useTransform(scrollYProgress, [0, 1], [0, 140]);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
 
   function handleMouseMove(e: React.MouseEvent) {
     mouseX.set(e.clientX / window.innerWidth - 0.5);
     mouseY.set(e.clientY / window.innerHeight - 0.5);
   }
 
-  function handleAdd() {
-    addItem(
-      {
-        slug: PRODUCT.slug,
-        name: PRODUCT.name,
-        tagline: PRODUCT.tagline,
-        priceEur: PRODUCT.priceEur,
-        image: PRODUCT.image,
-        colorName: HERO_COLORS[colorIndex].name,
-      },
-      1
-    );
-    toast.success("VOLT URBAN FOLD ajouté au panier", {
-      description: "Livraison offerte dès 499 € · TVA incluse",
-    });
-  }
+  const activeView = VIEWS[view];
 
   return (
     <section
       ref={sectionRef}
       onMouseMove={handleMouseMove}
-      aria-label="Volt Urban Fold — vélo électrique pliant certifié EPAC"
-      className="relative h-[100svh] min-h-[620px] w-full overflow-hidden bg-white select-none"
+      aria-label="VOLT RIDER 2 — fat bike électrique phare, certifié EPAC"
+      className="relative h-[100svh] min-h-[560px] w-full overflow-hidden select-none"
+      style={{ background: BLACK }}
     >
-      {/* Fond blanc ultra + lignes vertes en perspective */}
-      <motion.div style={{ x: linesX }} className="absolute inset-0 z-0" aria-hidden="true">
-        <PerspectiveLines />
-      </motion.div>
-
-      {/* Halo menthe derrière le vélo */}
-      <div
-        aria-hidden="true"
-        className="absolute z-[5] left-1/2 top-[44%] -translate-x-1/2 -translate-y-1/2 h-[46%] w-[85%] md:w-[62%] rounded-full opacity-70 blur-3xl"
-        style={{
-          background:
-            "radial-gradient(closest-side, #DFECE6 0%, rgba(223,236,230,0.4) 55%, transparent 100%)",
-        }}
-      />
-
-      {/* Ombre portée douce sous les roues */}
-      <div
-        aria-hidden="true"
-        className="absolute z-[15] left-1/2 -translate-x-1/2 top-[60%] md:top-[88.5%] h-5 md:h-8 w-[72%] md:w-[42%] rounded-[100%] bg-volt-ink/10 blur-lg md:blur-xl"
-      />
-
-      {/* Bloc titre : badge EPAC + titre géant + accroche */}
-      <motion.div
-        style={mounted ? { y: titleScrollY, opacity: contentOpacity } : { y: 0, opacity: 1 }}
-        className="absolute top-[12.5%] md:top-[11%] inset-x-0 z-[30] flex flex-col items-center gap-2 md:gap-2.5 px-3"
-      >
+      {/* Fond noir + bandes rouges + rayons de perspective */}
+      <motion.div style={mounted ? { x: backdropX } : { x: 0 }} className="absolute inset-0 z-0">
         <motion.div
-          initial={{ opacity: 0, y: -14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.25, type: "spring", stiffness: 140, damping: 16 }}
-          className="flex items-center gap-2 rounded-full border border-volt-emerald/30 bg-white/80 backdrop-blur px-4 py-1.5 shadow-sm"
+          initial={{ opacity: 0, scale: 1.02 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.7, ease: "easeOut" }}
+          className="h-full w-full"
         >
-          <ShieldCheck className="h-3.5 w-3.5 text-volt-emerald" strokeWidth={2.5} />
-          <span className="text-[10px] md:text-[11px] font-bold uppercase tracking-[0.22em] text-volt-emerald-deep">
-            E-Bike certifié EPAC
-          </span>
-          <span className="h-1.5 w-1.5 rounded-full bg-volt-emerald animate-pulse" aria-hidden="true" />
+          <HeroBackdrop />
         </motion.div>
-
-        <h1 className="text-center font-display leading-[0.88] tracking-[-0.005em] text-[clamp(2.6rem,10.5vw,10rem)]">
-          {"VOLT URBAN FOLD".split("").map((ch, i) => (
-            <motion.span
-              key={i}
-              className={`inline-block whitespace-pre ${i >= 11 ? "text-volt-emerald" : "text-volt-ink"}`}
-              initial={{ y: 90, opacity: 0, rotate: 4 }}
-              animate={{ y: 0, opacity: 1, rotate: 0 }}
-              transition={{ delay: 0.12 + i * 0.035, type: "spring", stiffness: 210, damping: 22 }}
-            >
-              {ch}
-            </motion.span>
-          ))}
-        </h1>
-
-        <motion.p
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.75, type: "spring", stiffness: 120, damping: 16 }}
-          className="max-w-lg text-center text-[13px] md:text-[15px] text-volt-smoke bg-white/70 backdrop-blur-sm rounded-full px-4 py-1.5"
-        >
-          {PRODUCT.tagline}
-        </motion.p>
       </motion.div>
 
-      {/* Vélo central — PNG transparent, parallaxe 3D */}
+      {/* Titre géant — couche crème + copies noires clippées aux bandes */}
       <motion.div
         style={
           mounted
-            ? {
-                x: bikeX,
-                y: bikeScrollY,
-                scale: bikeScrollScale,
-                rotateY: bikeRotY,
-                rotateX: bikeRotX,
-                transformPerspective: 1200,
-                opacity: contentOpacity,
-              }
-            : {
-                x: 0,
-                y: 0,
-                scale: 1,
-                rotateY: 0,
-                rotateX: 0,
-                transformPerspective: 1200,
-                opacity: 1,
-              }
+            ? { y: titleScrollY, x: titleX, opacity: contentOpacity }
+            : { y: 0, x: 0, opacity: 1 }
         }
-        className="absolute inset-x-0 top-[26%] h-[38%] md:top-[24%] md:h-[68%] z-[20] flex items-start justify-center"
+        className="absolute inset-x-0 top-[4.2%] z-10"
       >
         <motion.div
-          key={colorIndex}
-          initial={{ scale: 0.95, opacity: 0.4, rotate: -2 }}
-          animate={{ scale: 1, opacity: 1, rotate: 0 }}
-          transition={{ type: "spring", stiffness: 170, damping: 20 }}
-          className="relative h-full aspect-[964/626] max-w-full"
+          role="heading"
+          aria-level={1}
+          aria-label="Volt Rider 2"
+          initial={{ y: 90, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ type: "spring", stiffness: 90, damping: 18, delay: 0.15 }}
+          className="relative"
         >
-          <Image
-            src="/products/urban-fold.png"
-            alt={`Volt Urban Fold — finition ${HERO_COLORS[colorIndex].name}`}
-            fill
-            priority
-            sizes="(max-width: 768px) 96vw, 1100px"
+          <TitleFace color={CREAM} />
+          {/* Knockout noir sur bande 1 */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0"
             style={{
-              objectFit: "contain",
-              filter: HERO_COLORS[colorIndex].filter,
-              transition: "filter 500ms ease",
+              clipPath: `inset(0% ${100 - STRIPE_1.right}% 0% ${STRIPE_1.left}%)`,
             }}
-          />
+          >
+            <TitleFace color={BLACK} />
+          </div>
+          {/* Knockout noir sur bande 2 */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0"
+            style={{
+              clipPath: `inset(0% ${100 - STRIPE_2.right}% 0% ${STRIPE_2.left}%)`,
+            }}
+          >
+            <TitleFace color={BLACK} />
+          </div>
         </motion.div>
       </motion.div>
 
-      {/* Colonne gauche : prix, description, certifications */}
+      {/* Ombre de contact sous les roues */}
+      <div
+        aria-hidden="true"
+        className="absolute z-[15] left-[50.25%] -translate-x-1/2 bottom-0 h-4 w-[34%] rounded-[100%] bg-black/70 blur-md"
+      />
+
+      {/* Vélo détouré — ancré au sol, parallaxe + zoom galerie */}
       <motion.div
-        initial={{ opacity: 0, x: -30 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ delay: 0.9, type: "spring", stiffness: 120, damping: 16 }}
-        style={mounted ? { opacity: contentOpacity } : { opacity: 1 }}
-        className="absolute z-[30] left-4 md:left-12 top-[28%] hidden md:flex flex-col gap-4 max-w-[300px]"
+        style={
+          mounted
+            ? { x: bikeX, y: bikeScrollY, opacity: contentOpacity }
+            : { x: 0, y: 0, opacity: 1 }
+        }
+        className="absolute z-20 bottom-0 left-[50.25%] -translate-x-1/2 h-[88%] md:h-[89%] w-[94%] md:w-auto flex items-end justify-center"
       >
-        <div className="flex flex-col gap-1.5 bg-white/90 backdrop-blur px-5 py-4 shadow-[4px_4px_0_0_var(--color-volt-emerald-deep)] border border-volt-ink/10">
-          <span className="font-display text-3xl text-volt-ink leading-none">1 099 €</span>
-          <span className="text-[11px] uppercase tracking-wider text-volt-smoke">
-            TVA incluse · UE
-          </span>
-          <span className="flex items-center gap-1 text-[11px] font-medium text-volt-emerald-deep">
-            <Zap className="h-3 w-3" /> 250 W · 25 km/h · 70 km
-          </span>
-        </div>
-
-        <p className="hidden lg:block text-[11.5px] leading-relaxed text-volt-smoke max-w-[280px]">
-          {PRODUCT.description}
-        </p>
-
-        <div className="flex flex-wrap gap-1.5">
-          {COMPLIANCE_CHIPS.map((chip) => (
-            <span
-              key={chip}
-              className="border border-volt-emerald/35 bg-white/70 text-volt-emerald-deep text-[10px] font-bold tracking-wider px-2 py-1"
+        <motion.div
+          initial={{ x: 140, opacity: 0 }}
+          animate={{ x: 0, opacity: 1 }}
+          transition={{ type: "spring", stiffness: 60, damping: 16, delay: 0.25 }}
+          className="relative h-full aspect-[1200/1242] max-w-full"
+        >
+          <motion.div
+            animate={{
+              scale: activeView.scale,
+              x: activeView.id === "rear" ? "4%" : activeView.id === "front" ? "-3%" : "0%",
+            }}
+            transition={{ type: "spring", stiffness: 110, damping: 19 }}
+            style={{ transformOrigin: activeView.origin, height: "100%", width: "100%" }}
+          >
+            <motion.div
+              animate={{ y: [0, -7, 0] }}
+              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+              className="h-full w-full"
             >
-              {chip}
-            </span>
-          ))}
-        </div>
+              <Image
+                src="/products/rider2-cut.png"
+                alt="VOLT RIDER 2 — fat bike électrique vert sauge, vue trois-quarts arrière"
+                fill
+                priority
+                sizes="(max-width: 768px) 94vw, 900px"
+                style={{ objectFit: "contain", objectPosition: "bottom center" }}
+              />
+            </motion.div>
+          </motion.div>
+        </motion.div>
       </motion.div>
 
-      {/* Miniatures sélecteur de finition */}
-      <motion.div
-        style={{ y: thumbsY }}
-        className="absolute z-[30] inset-x-0 top-[63%] md:inset-x-auto md:right-10 md:top-1/2 md:-translate-y-1/2 flex justify-center md:flex-col gap-2.5 md:gap-4"
+      {/* Bouton Shop now */}
+      <motion.button
+        onClick={scrollToCollection}
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.55, type: "spring", stiffness: 120, damping: 16 }}
+        whileHover={{ scale: 1.02, backgroundColor: "#161616" }}
+        whileTap={{ scale: 0.97 }}
+        className="absolute z-40 left-[3%] bottom-[3.4%] h-[5.2%] min-h-[46px] w-[46%] sm:w-[34%] md:w-[22.9%] min-w-[150px] bg-[#232323] text-white text-[13px] md:text-[15px] font-medium tracking-wide"
       >
-        {HERO_COLORS.map((color, i) => (
-          <button
-            key={color.name}
-            onClick={() => setColorIndex(i)}
-            aria-label={`Finition ${color.name}`}
-            aria-pressed={colorIndex === i}
-            className={`group relative bg-white shadow-md border transition-all duration-300 hover:-translate-y-1 ${
-              colorIndex === i
-                ? "border-volt-ink ring-2 ring-volt-emerald"
-                : "border-volt-ink/10 hover:border-volt-ink/40"
-            } h-14 w-[4.5rem] sm:h-16 sm:w-24 md:h-[4.7rem] md:w-28`}
+        Shop now
+      </motion.button>
+
+      {/* Vignettes galerie (droite) */}
+      <motion.div
+        style={mounted ? { y: thumbsY } : { y: 0 }}
+        className="absolute z-40 right-[2.6%] bottom-[3.5%] hidden md:flex flex-col gap-[2vh] w-[9.7%] max-w-[164px] min-w-[110px]"
+      >
+        {VIEWS.map((v, i) => (
+          <motion.button
+            key={v.id}
+            onClick={() => setView(i)}
+            aria-label={`Voir : ${v.label}`}
+            aria-pressed={view === i}
+            initial={{ opacity: 0, x: 40 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.7 + i * 0.12, type: "spring", stiffness: 130, damping: 17 }}
+            whileHover={{ scale: 1.04 }}
+            whileTap={{ scale: 0.96 }}
+            className={`group relative aspect-square overflow-hidden bg-white transition-shadow duration-300 ${
+              view === i
+                ? "ring-2 ring-[#FD454C] ring-offset-2 ring-offset-black"
+                : "hover:shadow-[0_10px_30px_-10px_rgba(253,69,76,0.5)]"
+            }`}
           >
             <Image
-              src="/products/urban-fold.png"
+              src={`/products/thumb-${i + 1}.png`}
               alt=""
               fill
-              sizes="120px"
-              loading="eager"
-              className="object-contain p-1"
-              style={{ filter: color.filter }}
+              sizes="160px"
+              className="object-cover transition-transform duration-500 group-hover:scale-[1.07]"
             />
-            <span
-              className={`absolute -bottom-1.5 -right-1.5 h-4 w-4 rounded-full border-2 border-white transition-transform duration-300 ${
-                colorIndex === i ? "scale-110" : "scale-90 group-hover:scale-100"
-              }`}
-              style={{ backgroundColor: color.dot }}
-            />
-          </button>
+          </motion.button>
         ))}
       </motion.div>
 
-      {/* Trio de specs produit */}
-      <motion.div
-        style={mounted ? { opacity: contentOpacity } : { opacity: 1 }}
-        className="absolute z-[30] inset-x-4 bottom-[6.2rem] md:inset-x-auto md:right-10 md:bottom-10 flex justify-center md:justify-end"
-      >
-        <div className="flex items-center gap-4 md:gap-7 bg-white/85 backdrop-blur border border-volt-emerald/25 px-5 md:px-8 py-3 shadow-[0_14px_40px_-24px_rgba(30,74,63,0.55)]">
-          {STATS.map((stat, i) => (
-            <Fragment key={stat.label}>
-              {i > 0 && <span className="h-7 md:h-9 w-px bg-volt-emerald/25" aria-hidden="true" />}
-              <div className="flex flex-col items-center">
-                <span className="font-display text-base md:text-2xl text-volt-ink leading-none whitespace-nowrap">
-                  {stat.value}
-                </span>
-                <span className="mt-1 md:mt-1.5 text-[8.5px] md:text-[10px] uppercase tracking-[0.16em] text-volt-smoke whitespace-nowrap">
-                  {stat.label}
-                </span>
-              </div>
-            </Fragment>
-          ))}
-        </div>
-      </motion.div>
-
-      {/* CTA : ajout panier + découverte collection */}
-      <motion.div
-        initial={{ opacity: 0, y: 40 }}
+      {/* Légende de la vue active — portable */}
+      <motion.p
+        key={activeView.id}
+        initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.7, type: "spring", stiffness: 120, damping: 18 }}
-        className="absolute z-[35] bottom-5 inset-x-4 md:inset-x-auto md:left-12 md:bottom-8 flex flex-col gap-3"
+        className="absolute z-40 right-[3%] top-[13%] hidden md:flex items-center gap-2 border border-white/15 bg-black/40 px-3 py-1.5 text-[10px] uppercase tracking-[0.2em] text-white/70 backdrop-blur-sm"
       >
-        <div className="flex gap-2.5">
-          <button
-            onClick={handleAdd}
-            className="group flex flex-1 md:flex-none items-center justify-center gap-2 bg-volt-emerald text-white px-4 md:px-10 py-3.5 md:py-4 text-[11px] sm:text-[12px] md:text-sm font-semibold uppercase tracking-[0.1em] md:tracking-[0.14em] transition-all duration-300 hover:bg-volt-emerald-deep hover:shadow-[6px_6px_0_0_rgba(30,74,63,0.35)]"
-          >
-            <Plus className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:rotate-90" />
-            <span className="whitespace-nowrap">Ajouter au panier</span>
-            <span className="whitespace-nowrap">{"· 1\u00A0099\u00A0€"}</span>
-          </button>
-          <button
-            onClick={scrollToCollection}
-            aria-label="Découvrir la collection"
-            className="md:hidden h-[46px] w-[46px] shrink-0 items-center justify-center bg-white border border-volt-ink/25 text-volt-ink transition-colors hover:bg-volt-ink hover:text-white flex"
-          >
-            <ArrowDownRight className="h-4 w-4" />
-          </button>
-        </div>
-
-        <button
-          onClick={scrollToCollection}
-          className="hidden md:flex items-center gap-2 self-start text-[13px] font-semibold uppercase tracking-[0.14em] text-volt-ink/70 hover:text-volt-emerald-deep transition-colors"
-        >
-          Découvrir la collection
-          <ArrowDownRight className="h-4 w-4 transition-transform duration-300 hover:translate-y-0.5" />
-        </button>
-
-        <motion.p
-          style={{ x: titleX }}
-          className="hidden md:flex items-center gap-2 text-xs text-volt-smoke bg-white/75 backdrop-blur-sm px-2 py-1 self-start"
-        >
-          <Check className="h-3.5 w-3.5 text-volt-emerald" strokeWidth={3} />
-          Conforme EN 15194 · Batterie UN 38.3 · Garantie 2 ans
-        </motion.p>
-      </motion.div>
+        <span className="h-1.5 w-1.5 rounded-full bg-[#FD454C]" aria-hidden="true" />
+        {activeView.label}
+      </motion.p>
     </section>
   );
 }
