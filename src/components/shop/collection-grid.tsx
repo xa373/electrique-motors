@@ -92,10 +92,10 @@ function ProductCard({
         onMouseLeave={handleLeave}
         onClick={() => onQuickView(product)}
         style={{ rotateX, rotateY, transformPerspective: 1000, transformStyle: "preserve-3d" }}
-        className="group cursor-pointer bg-volt-paper border border-volt-ink/10 shadow-[0_1px_0_0_rgba(43,42,40,0.06)] hover:shadow-[0_24px_60px_-18px_rgba(43,42,40,0.35)] transition-shadow duration-300 will-change-transform"
+        className="group cursor-pointer bg-[#101010] border border-white/10 shadow-[0_1px_0_0_rgba(255,255,255,0.04)] hover:shadow-[0_24px_60px_-18px_rgba(253,69,76,0.3)] transition-shadow duration-300 will-change-transform"
       >
         {/* Image */}
-        <div className="relative aspect-[4/3] overflow-hidden bg-volt-cream-deep/40">
+        <div className="relative aspect-[4/3] overflow-hidden bg-white/[0.04]">
           <motion.div
             className="absolute inset-3 flex items-center justify-center"
             style={{ transform: "translateZ(46px)", transformStyle: "preserve-3d" }}
@@ -111,12 +111,12 @@ function ProductCard({
 
           <div className="absolute top-3 left-3 flex gap-1.5">
             {product.motorPowerW > 0 ? (
-              <span className="flex items-center gap-1 bg-volt-ink text-volt-cream text-[10px] font-bold tracking-wider px-2 py-1">
-                <Zap className="h-3 w-3 text-volt-emerald" /> {product.motorPowerW} W
+              <span className="flex items-center gap-1 bg-white text-black text-[10px] font-bold tracking-wider px-2 py-1">
+                <Zap className="h-3 w-3 text-[#FD454C]" /> {product.motorPowerW} W
               </span>
             ) : (
-              <span className="flex items-center gap-1 bg-volt-ink text-volt-cream text-[10px] font-bold tracking-wider px-2 py-1">
-                <ShieldCheck className="h-3 w-3 text-volt-emerald" /> CERTIFIÉ CE
+              <span className="flex items-center gap-1 bg-white text-black text-[10px] font-bold tracking-wider px-2 py-1">
+                <ShieldCheck className="h-3 w-3 text-[#FD454C]" /> CERTIFIÉ CE
               </span>
             )}
             {product.maxSpeedKmh > 0 && (
@@ -127,13 +127,13 @@ function ProductCard({
           </div>
 
           {product.compareAtEur && (
-            <span className="absolute top-3 right-3 bg-white border border-volt-ink/15 text-volt-emerald-deep text-[10px] font-bold tracking-wider px-2 py-1">
+            <span className="absolute top-3 right-3 bg-white border border-white/20 text-[#c22730] text-[10px] font-bold tracking-wider px-2 py-1">
               -{Math.round((1 - product.priceEur / product.compareAtEur) * 100)}%
             </span>
           )}
 
           {/* Aperçu rapide au survol */}
-          <span className="absolute bottom-3 right-3 flex items-center gap-1.5 bg-white/95 border border-volt-ink/10 text-volt-ink text-xs font-semibold px-3 py-2 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+          <span className="absolute bottom-3 right-3 flex items-center gap-1.5 bg-white border border-white/10 text-black text-xs font-semibold px-3 py-2 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
             <Eye className="h-3.5 w-3.5" /> Aperçu
           </span>
         </div>
@@ -141,26 +141,26 @@ function ProductCard({
         {/* Contenu */}
         <div className="p-5 flex flex-col gap-2.5" style={{ transform: "translateZ(30px)" }}>
           <div className="flex items-start justify-between gap-3">
-            <h3 className="font-display text-xl md:text-2xl uppercase tracking-wide text-volt-ink leading-tight">
+            <h3 className="font-display text-xl md:text-2xl uppercase tracking-wide text-volt-cream leading-tight">
               {product.name}
             </h3>
             <div className="text-right shrink-0">
-              <p className="font-display text-xl text-volt-ink leading-none">
+              <p className="font-display text-xl text-volt-cream leading-none">
                 {formatEur(product.priceEur)}
               </p>
               {product.compareAtEur && (
-                <p className="text-xs text-volt-smoke line-through mt-0.5">
+                <p className="text-xs text-white/40 line-through mt-0.5">
                   {formatEur(product.compareAtEur)}
                 </p>
               )}
             </div>
           </div>
 
-          <p className="text-sm text-volt-smoke leading-relaxed line-clamp-2">
+          <p className="text-sm text-white/60 leading-relaxed line-clamp-2">
             {product.tagline}
           </p>
 
-          <div className="flex items-center gap-2 text-[11px] text-volt-smoke">
+          <div className="flex items-center gap-2 text-[11px] text-white/55">
             <ShieldCheck className="h-3.5 w-3.5 text-volt-emerald shrink-0" />
             <span className="truncate">
               {product.compliance.slice(0, 2).map((c) => c.code).join(" · ")}
@@ -174,14 +174,14 @@ function ProductCard({
                 e.stopPropagation();
                 onQuickView(product);
               }}
-              className="flex-1 border border-volt-ink/25 text-volt-ink text-xs font-semibold uppercase tracking-widest py-2.5 hover:bg-volt-ink hover:text-volt-cream transition-colors"
+              className="flex-1 border border-white/25 text-volt-cream text-xs font-semibold uppercase tracking-widest py-2.5 hover:bg-white hover:text-black transition-colors"
             >
               Détails
             </button>
             <button
               onClick={handleAdd}
               aria-label={`Ajouter ${product.name} au panier`}
-              className="flex items-center gap-1.5 bg-volt-emerald text-white text-xs font-semibold uppercase tracking-widest px-4 py-2.5 hover:bg-volt-ink transition-colors"
+              className="flex items-center gap-1.5 bg-volt-emerald text-white text-xs font-semibold uppercase tracking-widest px-4 py-2.5 hover:bg-white hover:text-black transition-colors"
             >
               <Plus className="h-4 w-4" /> Ajouter
             </button>
@@ -194,13 +194,13 @@ function ProductCard({
 
 function CardSkeleton() {
   return (
-    <div className="bg-volt-paper border border-volt-ink/10 animate-pulse">
-      <div className="aspect-[4/3] bg-volt-cream-deep/50" />
+    <div className="bg-[#101010] border border-white/10 animate-pulse">
+      <div className="aspect-[4/3] bg-white/[0.06]" />
       <div className="p-5 flex flex-col gap-3">
-        <div className="h-6 w-2/3 bg-volt-cream-deep rounded" />
-        <div className="h-4 w-full bg-volt-cream-deep rounded" />
-        <div className="h-4 w-1/2 bg-volt-cream-deep rounded" />
-        <div className="h-10 w-full bg-volt-cream-deep rounded mt-2" />
+        <div className="h-6 w-2/3 bg-white/10 rounded" />
+        <div className="h-4 w-full bg-white/10 rounded" />
+        <div className="h-4 w-1/2 bg-white/10 rounded" />
+        <div className="h-10 w-full bg-white/10 rounded mt-2" />
       </div>
     </div>
   );
@@ -236,7 +236,7 @@ export function CollectionGrid() {
   );
 
   return (
-    <section id="collection" className="scroll-mt-20 relative py-20 md:py-28 px-4 md:px-10">
+    <section id="collection" className="scroll-mt-20 relative py-20 md:py-28 px-4 md:px-10 bg-[#060606]">
       <div className="max-w-[1400px] mx-auto">
         {/* En-tête */}
         <motion.div
@@ -250,10 +250,10 @@ export function CollectionGrid() {
             <p className="text-xs font-bold uppercase tracking-[0.3em] text-volt-emerald mb-3">
               02 — La Boutique
             </p>
-            <h2 className="font-display uppercase text-volt-ink leading-[0.9] text-[clamp(2.6rem,6.5vw,5.5rem)]">
+            <h2 className="font-display uppercase text-volt-cream leading-[0.9] text-[clamp(2.6rem,6.5vw,5.5rem)]">
               La collection
             </h2>
-            <p className="mt-3 max-w-lg text-sm md:text-base text-volt-smoke">
+            <p className="mt-3 max-w-lg text-sm md:text-base text-white/60">
               De vrais vélos électriques, certifiés EPAC pour l&apos;Europe :
               moteur 250 W nominal, assistance coupée à 25 km/h, marquage CE.
             </p>
@@ -269,8 +269,8 @@ export function CollectionGrid() {
                 onClick={() => setFilter(f.id)}
                 className={`px-4 py-2 text-xs font-semibold uppercase tracking-widest border transition-all duration-200 ${
                   filter === f.id
-                    ? "bg-volt-ink text-volt-cream border-volt-ink"
-                    : "bg-transparent text-volt-smoke border-volt-ink/20 hover:border-volt-ink/60 hover:text-volt-ink"
+                    ? "bg-volt-emerald text-white border-volt-emerald"
+                    : "bg-transparent text-white/60 border-white/20 hover:border-white hover:text-white"
                 }`}
               >
                 {f.label}
@@ -281,7 +281,7 @@ export function CollectionGrid() {
 
         {/* Grille */}
         {error ? (
-          <p className="text-center py-20 text-volt-smoke">{error}</p>
+          <p className="text-center py-20 text-white/60">{error}</p>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-7">
             {!raw

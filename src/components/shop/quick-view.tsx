@@ -52,7 +52,7 @@ export function QuickView({ product, onClose }: { product: Product; onClose: () 
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         onClick={onClose}
-        className="absolute inset-0 bg-volt-ink/60 backdrop-blur-sm"
+        className="absolute inset-0 bg-black/70 backdrop-blur-sm"
       />
 
       <motion.div
@@ -60,19 +60,19 @@ export function QuickView({ product, onClose }: { product: Product; onClose: () 
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 40, scale: 0.97 }}
         transition={{ type: "spring", stiffness: 200, damping: 24 }}
-        className="relative bg-volt-cream w-full sm:max-w-4xl max-h-[92svh] overflow-hidden border border-volt-ink/15 shadow-2xl flex flex-col"
+        className="relative bg-[#0f0e0c] w-full sm:max-w-4xl max-h-[92svh] overflow-hidden border border-white/15 shadow-2xl flex flex-col"
       >
         <button
           onClick={onClose}
           aria-label="Fermer l'aperçu"
-          className="absolute top-4 right-4 z-20 h-9 w-9 flex items-center justify-center bg-volt-ink text-volt-cream hover:bg-volt-emerald transition-colors"
+          className="absolute top-4 right-4 z-20 h-9 w-9 flex items-center justify-center bg-white text-black hover:bg-volt-emerald hover:text-white transition-colors"
         >
           <X className="h-4 w-4" />
         </button>
 
         <div className="grid md:grid-cols-2 overflow-y-auto volt-scrollbar">
           {/* Visuel */}
-          <div className="relative bg-volt-cream-deep/50 min-h-[280px] md:min-h-[480px]">
+          <div className="relative bg-white/[0.05] min-h-[280px] md:min-h-[480px]">
             <motion.div
               key={colorIndex}
               initial={{ scale: 0.94, opacity: 0.5, rotate: -1.5 }}
@@ -101,12 +101,12 @@ export function QuickView({ product, onClose }: { product: Product; onClose: () 
                     aria-pressed={colorIndex === i}
                     className={`h-8 px-3 flex items-center gap-1.5 text-[11px] font-semibold border transition-all ${
                       colorIndex === i
-                        ? "bg-volt-ink text-volt-cream border-volt-ink"
-                        : "bg-white/90 text-volt-ink border-volt-ink/20 hover:border-volt-ink"
+                        ? "bg-white text-black border-white"
+                        : "bg-white/10 text-volt-cream border-white/20 hover:border-white"
                     }`}
                   >
                     <span
-                      className="h-2.5 w-2.5 rounded-full border border-volt-ink/20"
+                      className="h-2.5 w-2.5 rounded-full border border-white/30"
                       style={{
                         background:
                           c.filter === "none"
@@ -127,22 +127,22 @@ export function QuickView({ product, onClose }: { product: Product; onClose: () 
               <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-volt-emerald mb-2">
                 {product.category === "accessory" ? "Accessoire certifié" : "E-Bike certifié EPAC"}
               </p>
-              <h3 className="font-display uppercase text-3xl md:text-4xl text-volt-ink leading-[0.95]">
+              <h3 className="font-display uppercase text-3xl md:text-4xl text-volt-cream leading-[0.95]">
                 {product.name}
               </h3>
-              <p className="mt-2 text-sm text-volt-smoke">{product.tagline}</p>
+              <p className="mt-2 text-sm text-white/60">{product.tagline}</p>
             </div>
 
             <div className="flex items-baseline gap-3">
-              <span className="font-display text-3xl text-volt-ink">
+              <span className="font-display text-3xl text-volt-cream">
                 {formatEur(product.priceEur)}
               </span>
               {product.compareAtEur && (
-                <span className="text-sm text-volt-smoke line-through">
+                <span className="text-sm text-white/40 line-through">
                   {formatEur(product.compareAtEur)}
                 </span>
               )}
-              <span className="text-[11px] text-volt-smoke ml-auto">TVA incluse</span>
+              <span className="text-[11px] text-white/40 ml-auto">TVA incluse</span>
             </div>
 
             {/* Chiffres clés */}
@@ -155,30 +155,30 @@ export function QuickView({ product, onClose }: { product: Product; onClose: () 
                 ].map((s) => (
                   <div
                     key={s.label}
-                    className="bg-volt-paper border border-volt-ink/10 px-3 py-2.5 text-center"
+                    className="bg-white/[0.05] border border-white/10 px-3 py-2.5 text-center"
                   >
                     <s.icon className="h-4 w-4 text-volt-emerald mx-auto mb-1" />
-                    <p className="text-sm font-bold text-volt-ink leading-none">{s.value}</p>
-                    <p className="text-[10px] text-volt-smoke mt-1">{s.label}</p>
+                    <p className="text-sm font-bold text-volt-cream leading-none">{s.value}</p>
+                    <p className="text-[10px] text-white/50 mt-1">{s.label}</p>
                   </div>
                 ))}
               </div>
             )}
 
-            <p className="text-sm leading-relaxed text-volt-ink/80 max-h-28 overflow-y-auto volt-scrollbar pr-1">
+            <p className="text-sm leading-relaxed text-white/70 max-h-28 overflow-y-auto volt-scrollbar pr-1">
               {product.description}
             </p>
 
             {/* Specs */}
-            <div className="border border-volt-ink/10 bg-volt-paper max-h-40 overflow-y-auto volt-scrollbar">
+            <div className="border border-white/10 bg-white/[0.04] max-h-40 overflow-y-auto volt-scrollbar">
               <table className="w-full text-xs">
                 <tbody>
                   {product.specs.map((s) => (
-                    <tr key={s.label} className="border-b border-volt-ink/8 last:border-0">
-                      <td className="py-2 px-3 font-semibold text-volt-ink whitespace-nowrap align-top">
+                    <tr key={s.label} className="border-b border-white/10 last:border-0">
+                      <td className="py-2 px-3 font-semibold text-volt-cream whitespace-nowrap align-top">
                         {s.label}
                       </td>
-                      <td className="py-2 px-3 text-volt-smoke">{s.value}</td>
+                      <td className="py-2 px-3 text-white/55">{s.value}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -191,7 +191,7 @@ export function QuickView({ product, onClose }: { product: Product; onClose: () 
                 <span
                   key={c.code}
                   title={c.detail}
-                  className="flex items-center gap-1 bg-volt-sage/25 border border-volt-sage/50 text-volt-ink text-[10px] font-bold tracking-wide px-2 py-1"
+                  className="flex items-center gap-1 bg-white/[0.06] border border-white/20 text-volt-cream text-[10px] font-bold tracking-wide px-2 py-1"
                 >
                   <Check className="h-3 w-3 text-volt-emerald" strokeWidth={3} />
                   {c.code}
@@ -201,11 +201,11 @@ export function QuickView({ product, onClose }: { product: Product; onClose: () 
 
             {/* Quantité + CTA */}
             <div className="flex gap-3 mt-1">
-              <div className="flex items-center border border-volt-ink/25 bg-volt-paper">
+              <div className="flex items-center border border-white/25 bg-white/[0.05]">
                 <button
                   onClick={() => setQty((q) => Math.max(1, q - 1))}
                   aria-label="Diminuer la quantité"
-                  className="h-11 w-10 flex items-center justify-center hover:bg-volt-cream-deep/60"
+                  className="h-11 w-10 flex items-center justify-center hover:bg-white/10"
                 >
                   <Minus className="h-3.5 w-3.5" />
                 </button>
@@ -213,21 +213,21 @@ export function QuickView({ product, onClose }: { product: Product; onClose: () 
                 <button
                   onClick={() => setQty((q) => Math.min(10, q + 1))}
                   aria-label="Augmenter la quantité"
-                  className="h-11 w-10 flex items-center justify-center hover:bg-volt-cream-deep/60"
+                  className="h-11 w-10 flex items-center justify-center hover:bg-white/10"
                 >
                   <Plus className="h-3.5 w-3.5" />
                 </button>
               </div>
               <button
                 onClick={handleAdd}
-                className="flex-1 flex items-center justify-center gap-2 bg-volt-ink text-volt-cream text-sm font-semibold uppercase tracking-widest py-3.5 hover:bg-volt-emerald transition-colors"
+                className="flex-1 flex items-center justify-center gap-2 bg-volt-emerald text-white text-sm font-semibold uppercase tracking-widest py-3.5 hover:bg-white hover:text-black transition-colors"
               >
                 <ShoppingBag className="h-4 w-4" />
                 Ajouter — {formatEur(product.priceEur * qty)}
               </button>
             </div>
 
-            <p className="flex items-center gap-1.5 text-[11px] text-volt-smoke">
+            <p className="flex items-center gap-1.5 text-[11px] text-white/50">
               <ShieldCheck className="h-3.5 w-3.5 text-volt-emerald" />
               Garantie légale 2 ans · Retours 14 jours · Livraison offerte dès 499 €
             </p>

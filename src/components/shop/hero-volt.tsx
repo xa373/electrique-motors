@@ -135,7 +135,7 @@ export function HeroVolt() {
             ? { y: titleScrollY, x: titleX, opacity: contentOpacity }
             : { y: 0, x: 0, opacity: 1 }
         }
-        className="absolute inset-x-0 top-[4.2%] z-10"
+        className="absolute inset-x-0 top-[13%] md:top-[9%] z-10"
       >
         <motion.div
           role="heading"

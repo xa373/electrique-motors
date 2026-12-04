@@ -76,22 +76,22 @@ export function CartDrawer() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={closeCart}
-            className="absolute inset-0 bg-volt-ink/60 backdrop-blur-sm"
+            className="absolute inset-0 bg-black/70 backdrop-blur-sm"
           />
           <motion.aside
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "spring", stiffness: 260, damping: 30 }}
-            className="absolute right-0 top-0 h-full w-full sm:w-[440px] bg-volt-cream border-l border-volt-ink/15 flex flex-col"
+            className="absolute right-0 top-0 h-full w-full sm:w-[440px] bg-[#0f0e0c] border-l border-white/10 flex flex-col"
           >
             {/* En-tête */}
-            <div className="flex items-center justify-between px-5 py-4 border-b border-volt-ink/10">
-              <h2 className="font-display uppercase text-2xl text-volt-ink flex items-center gap-2.5">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-white/10">
+              <h2 className="font-display uppercase text-2xl text-volt-cream flex items-center gap-2.5">
                 <ShoppingBag className="h-5 w-5 text-volt-emerald" />
                 Panier
                 {items.length > 0 && (
-                  <span className="text-sm text-volt-smoke font-sans font-medium">
+                  <span className="text-sm text-white/50 font-sans font-medium">
                     ({items.reduce((n, i) => n + i.qty, 0)})
                   </span>
                 )}
@@ -99,7 +99,7 @@ export function CartDrawer() {
               <button
                 onClick={closeCart}
                 aria-label="Fermer le panier"
-                className="h-9 w-9 flex items-center justify-center bg-volt-ink text-volt-cream hover:bg-volt-emerald transition-colors"
+                className="h-9 w-9 flex items-center justify-center bg-white text-black hover:bg-volt-emerald hover:text-white transition-colors"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -115,11 +115,11 @@ export function CartDrawer() {
                 >
                   <CheckCircle2 className="h-16 w-16 text-volt-emerald" />
                 </motion.span>
-                <p className="font-display uppercase text-3xl text-volt-ink">Merci !</p>
-                <p className="text-sm text-volt-smoke leading-relaxed">
-                  Commande <span className="font-bold text-volt-ink">{lastOrder.id}</span>{" "}
+                <p className="font-display uppercase text-3xl text-volt-cream">Merci !</p>
+                <p className="text-sm text-white/60 leading-relaxed">
+                  Commande <span className="font-bold text-volt-cream">{lastOrder.id}</span>{" "}
                   confirmée pour un total de{" "}
-                  <span className="font-bold text-volt-ink">
+                  <span className="font-bold text-volt-cream">
                     {formatEur(lastOrder.totalEur)}
                   </span>
                   . Un email de confirmation avec votre facture TVA vous a été envoyé.
@@ -129,7 +129,7 @@ export function CartDrawer() {
                     setLastOrder(null);
                     closeCart();
                   }}
-                  className="mt-2 bg-volt-ink text-volt-cream px-8 py-3 text-xs font-bold uppercase tracking-widest hover:bg-volt-emerald transition-colors"
+                  className="mt-2 bg-volt-emerald text-white px-8 py-3 text-xs font-bold uppercase tracking-widest hover:bg-white hover:text-black transition-colors"
                 >
                   Continuer mes achats
                 </button>
@@ -137,16 +137,16 @@ export function CartDrawer() {
             ) : items.length === 0 ? (
               /* Panier vide */
               <div className="flex-1 flex flex-col items-center justify-center gap-4 px-8 text-center">
-                <ShoppingBag className="h-14 w-14 text-volt-ink/15" strokeWidth={1.2} />
-                <p className="font-display uppercase text-2xl text-volt-ink">
+                <ShoppingBag className="h-14 w-14 text-white/15" strokeWidth={1.2} />
+                <p className="font-display uppercase text-2xl text-volt-cream">
                   Votre panier est vide
                 </p>
-                <p className="text-sm text-volt-smoke">
+                <p className="text-sm text-white/60">
                   Découvrez la collection : fat bikes, pliants et accessoires certifiés CE.
                 </p>
                 <button
                   onClick={closeCart}
-                  className="mt-2 bg-volt-emerald text-white px-8 py-3 text-xs font-bold uppercase tracking-widest hover:bg-volt-ink transition-colors"
+                  className="mt-2 bg-volt-emerald text-white px-8 py-3 text-xs font-bold uppercase tracking-widest hover:bg-white hover:text-black transition-colors"
                 >
                   Voir la collection
                 </button>
@@ -155,22 +155,22 @@ export function CartDrawer() {
               <>
                 {/* Progression livraison offerte */}
                 <div className="px-5 pt-4">
-                  <div className="bg-volt-paper border border-volt-ink/10 p-3.5">
-                    <p className="flex items-center gap-2 text-xs text-volt-ink mb-2">
+                  <div className="bg-white/[0.05] border border-white/10 p-3.5">
+                    <p className="flex items-center gap-2 text-xs text-volt-cream mb-2">
                       <Truck className="h-4 w-4 text-volt-emerald" />
                       {missing > 0 ? (
                         <span>
                           Plus que{" "}
-                          <strong className="text-volt-emerald-deep">{formatEur(missing)}</strong>{" "}
+                          <strong className="text-volt-emerald">{formatEur(missing)}</strong>{" "}
                           pour la livraison offerte
                         </span>
                       ) : (
-                        <span className="font-semibold text-volt-emerald-deep">
+                        <span className="font-semibold text-volt-emerald">
                           Livraison offerte sur cette commande !
                         </span>
                       )}
                     </p>
-                    <div className="h-1.5 w-full bg-volt-cream-deep overflow-hidden">
+                    <div className="h-1.5 w-full bg-white/10 overflow-hidden">
                       <motion.div
                         className="h-full bg-volt-emerald"
                         animate={{ width: `${progress}%` }}
@@ -191,7 +191,7 @@ export function CartDrawer() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, x: 40 }}
                         transition={{ type: "spring", stiffness: 200, damping: 24 }}
-                        className="flex gap-3 bg-volt-paper border border-volt-ink/10 p-3"
+                        className="flex gap-3 bg-white/[0.05] border border-white/10 p-3"
                       >
                         <div className="relative h-20 w-24 shrink-0 bg-white overflow-hidden">
                           <Image
@@ -204,28 +204,28 @@ export function CartDrawer() {
                         </div>
                         <div className="flex-1 min-w-0">
                           <div className="flex items-start justify-between gap-2">
-                            <p className="font-display uppercase text-base text-volt-ink leading-tight truncate">
+                            <p className="font-display uppercase text-base text-volt-cream leading-tight truncate">
                               {item.name}
                             </p>
                             <button
                               onClick={() => removeItem(item.slug)}
                               aria-label={`Retirer ${item.name}`}
-                              className="text-volt-smoke hover:text-volt-emerald-deep transition-colors p-1"
+                              className="text-white/50 hover:text-volt-emerald transition-colors p-1"
                             >
                               <Trash2 className="h-4 w-4" />
                             </button>
                           </div>
                           {item.colorName && (
-                            <p className="text-[11px] text-volt-smoke mt-0.5">
+                            <p className="text-[11px] text-white/50 mt-0.5">
                               Finition : {item.colorName}
                             </p>
                           )}
                           <div className="flex items-center justify-between mt-2">
-                            <div className="flex items-center border border-volt-ink/20 bg-white">
+                            <div className="flex items-center border border-white/20 bg-white/[0.06]">
                               <button
                                 onClick={() => setQty(item.slug, item.qty - 1)}
                                 aria-label="Diminuer"
-                                className="h-7 w-7 flex items-center justify-center hover:bg-volt-cream-deep/50"
+                                className="h-7 w-7 flex items-center justify-center hover:bg-white/10"
                               >
                                 <Minus className="h-3 w-3" />
                               </button>
@@ -233,12 +233,12 @@ export function CartDrawer() {
                               <button
                                 onClick={() => setQty(item.slug, item.qty + 1)}
                                 aria-label="Augmenter"
-                                className="h-7 w-7 flex items-center justify-center hover:bg-volt-cream-deep/50"
+                                className="h-7 w-7 flex items-center justify-center hover:bg-white/10"
                               >
                                 <Plus className="h-3 w-3" />
                               </button>
                             </div>
-                            <p className="text-sm font-bold text-volt-ink">
+                            <p className="text-sm font-bold text-volt-cream">
                               {formatEur(item.priceEur * item.qty)}
                             </p>
                           </div>
@@ -249,24 +249,24 @@ export function CartDrawer() {
                 </div>
 
                 {/* Checkout */}
-                <div className="border-t border-volt-ink/10 px-5 py-4 space-y-3 bg-volt-paper">
+                <div className="border-t border-white/10 px-5 py-4 space-y-3">
                   <div className="flex justify-between text-sm">
-                    <span className="text-volt-smoke">Sous-total</span>
-                    <span className="font-bold text-volt-ink">{formatEur(subtotal)}</span>
+                    <span className="text-white/50">Sous-total</span>
+                    <span className="font-bold text-volt-cream">{formatEur(subtotal)}</span>
                   </div>
                   <div className="flex justify-between text-sm">
-                    <span className="text-volt-smoke">Livraison UE</span>
-                    <span className={shipping === 0 ? "font-bold text-volt-emerald-deep" : "font-bold text-volt-ink"}>
+                    <span className="text-white/50">Livraison UE</span>
+                    <span className={shipping === 0 ? "font-bold text-volt-emerald" : "font-bold text-volt-cream"}>
                       {shipping === 0 ? "Offerte" : formatEur(shipping)}
                     </span>
                   </div>
-                  <div className="flex justify-between border-t border-volt-ink/10 pt-2.5">
-                    <span className="text-sm font-semibold text-volt-ink">Total TTC</span>
-                    <span className="font-display text-xl text-volt-ink">
+                  <div className="flex justify-between border-t border-white/10 pt-2.5">
+                    <span className="text-sm font-semibold text-volt-cream">Total TTC</span>
+                    <span className="font-display text-xl text-volt-cream">
                       {formatEur(subtotal + shipping)}
                     </span>
                   </div>
-                  <p className="text-[10px] text-volt-smoke flex items-center gap-1">
+                  <p className="text-[10px] text-white/50 flex items-center gap-1">
                     <ShieldCheck className="h-3 w-3 text-volt-emerald" />
                     TVA 20 % incluse · Droit de rétractation 14 jours
                   </p>
@@ -279,7 +279,7 @@ export function CartDrawer() {
                       aria-label="Email"
                       value={form.email}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
-                      className="w-full h-11 px-4 bg-white border border-volt-ink/20 text-sm outline-none focus:border-volt-emerald transition-colors"
+                      className="w-full h-11 px-4 bg-white text-black border border-transparent text-sm outline-none focus:border-volt-emerald transition-colors"
                     />
                     <input
                       type="text"
@@ -288,7 +288,7 @@ export function CartDrawer() {
                       aria-label="Nom complet"
                       value={form.fullName}
                       onChange={(e) => setForm({ ...form, fullName: e.target.value })}
-                      className="w-full h-11 px-4 bg-white border border-volt-ink/20 text-sm outline-none focus:border-volt-emerald transition-colors"
+                      className="w-full h-11 px-4 bg-white text-black border border-transparent text-sm outline-none focus:border-volt-emerald transition-colors"
                     />
                     <input
                       type="text"
@@ -297,13 +297,13 @@ export function CartDrawer() {
                       aria-label="Adresse de livraison"
                       value={form.address}
                       onChange={(e) => setForm({ ...form, address: e.target.value })}
-                      className="w-full h-11 px-4 bg-white border border-volt-ink/20 text-sm outline-none focus:border-volt-emerald transition-colors"
+                      className="w-full h-11 px-4 bg-white text-black border border-transparent text-sm outline-none focus:border-volt-emerald transition-colors"
                     />
-                    {error && <p className="text-xs text-red-600">{error}</p>}
+                    {error && <p className="text-xs text-volt-emerald">{error}</p>}
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="w-full flex items-center justify-center gap-2 bg-volt-emerald text-white text-sm font-bold uppercase tracking-widest py-3.5 hover:bg-volt-ink transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+                      className="w-full flex items-center justify-center gap-2 bg-volt-emerald text-white text-sm font-bold uppercase tracking-widest py-3.5 hover:bg-white hover:text-black transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
                     >
                       {submitting ? (
                         <Loader2 className="h-4 w-4 animate-spin" />

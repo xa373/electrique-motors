@@ -59,7 +59,7 @@ export function ComplianceSection() {
   return (
     <section
       id="conformite"
-      className="scroll-mt-20 relative py-20 md:py-28 px-4 md:px-10 bg-volt-cream border-t border-volt-ink/10"
+      className="scroll-mt-20 relative py-20 md:py-28 px-4 md:px-10 bg-[#060606] border-t border-white/10"
     >
       <div className="max-w-[1400px] mx-auto">
         <motion.div
@@ -72,12 +72,12 @@ export function ComplianceSection() {
           <p className="text-xs font-bold uppercase tracking-[0.3em] text-volt-emerald mb-3">
             04 — Conformité européenne
           </p>
-          <h2 className="font-display uppercase text-volt-ink leading-[0.9] text-[clamp(2.6rem,6.5vw,5.5rem)] max-w-4xl">
+          <h2 className="font-display uppercase text-volt-cream leading-[0.9] text-[clamp(2.6rem,6.5vw,5.5rem)] max-w-4xl">
             100% conforme.
             <br />
             Prêt à rouler dans l&apos;UE.
           </h2>
-          <p className="mt-4 max-w-2xl text-sm md:text-base text-volt-smoke leading-relaxed">
+          <p className="mt-4 max-w-2xl text-sm md:text-base text-white/60 leading-relaxed">
             Chaque Volt est un EPAC au sens du règlement européen : moteur de
             250 W nominal maximum, assistance électriquement coupée à 25 km/h,
             marquage CE et documentation technique disponible. Garantie légale
@@ -94,17 +94,17 @@ export function ComplianceSection() {
               viewport={{ once: true, margin: "-40px" }}
               transition={{ delay: (i % 4) * 0.07, type: "spring", stiffness: 100, damping: 18 }}
               whileHover={{ y: -6, transition: { type: "spring", stiffness: 300 } }}
-              className="group bg-volt-paper border border-volt-ink/10 p-5 md:p-6 hover:shadow-[8px_8px_0_0_#FD454C] transition-shadow duration-300"
+              className="group bg-[#101010] border border-white/10 p-5 md:p-6 hover:shadow-[8px_8px_0_0_#FD454C] transition-shadow duration-300"
             >
               <div className="flex items-center gap-2.5 mb-3">
-                <span className="h-10 w-10 flex items-center justify-center bg-volt-ink text-volt-cream group-hover:bg-volt-emerald transition-colors">
+                <span className="h-10 w-10 flex items-center justify-center bg-volt-emerald text-white group-hover:bg-white group-hover:text-black transition-colors">
                   <n.icon className="h-5 w-5" />
                 </span>
-                <h3 className="font-display uppercase text-lg text-volt-ink tracking-wide">
+                <h3 className="font-display uppercase text-lg text-volt-cream tracking-wide">
                   {n.code}
                 </h3>
               </div>
-              <p className="text-[13px] leading-relaxed text-volt-smoke">{n.detail}</p>
+              <p className="text-[13px] leading-relaxed text-white/55">{n.detail}</p>
             </motion.div>
           ))}
         </div>
@@ -115,7 +115,7 @@ export function ComplianceSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ type: "spring", stiffness: 90, damping: 18 }}
-          className="mt-10 md:mt-14 relative overflow-hidden bg-volt-ink text-volt-cream p-6 md:p-8 flex flex-col md:flex-row md:items-center gap-4 md:gap-8"
+          className="mt-10 md:mt-14 relative overflow-hidden bg-[#131313] border border-white/10 text-volt-cream p-6 md:p-8 flex flex-col md:flex-row md:items-center gap-4 md:gap-8"
         >
           <div
             aria-hidden="true"

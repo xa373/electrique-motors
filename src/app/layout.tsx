@@ -17,9 +17,9 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "VOLT — E-Bikes conformes aux normes européennes",
+  title: "ÉlectriqueMotors — E-Bikes conformes aux normes européennes",
   description:
-    "Fat bikes, VTTAE et vélos pliants électriques certifiés CE / EN 15194. Moteurs 250 W, assistance coupée à 25 km/h, garantie 2 ans et livraison partout en Europe.",
+    "ÉlectriqueMotors : fat bikes, VTTAE et vélos pliants électriques certifiés CE / EN 15194. Moteurs 250 W, assistance coupée à 25 km/h, garantie 2 ans et livraison partout en Europe.",
   keywords: [
     "vélo électrique",
     "fat bike",
@@ -30,12 +30,12 @@ export const metadata: Metadata = {
     "EPAC",
     "Europe",
   ],
-  authors: [{ name: "Volt Mobility B.V." }],
+  authors: [{ name: "ÉlectriqueMotors" }],
   openGraph: {
-    title: "VOLT — VOLT RIDER 2",
+    title: "ÉlectriqueMotors — VOLT RIDER 2",
     description:
       "Le fat bike électrique vert sauge, certifié EPAC pour l'Europe. Moteur 250 W, assistance 25 km/h, EN 15194.",
-    siteName: "VOLT",
+    siteName: "ÉlectriqueMotors",
     type: "website",
     locale: "fr_FR",
   },

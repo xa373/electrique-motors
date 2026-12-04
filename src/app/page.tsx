@@ -10,7 +10,7 @@ import { CartDrawer } from "@/components/shop/cart-drawer";
 
 export default function Home() {
   return (
-    <div id="top" className="min-h-screen flex flex-col bg-volt-cream text-volt-ink overflow-x-clip">
+    <div id="top" className="min-h-screen flex flex-col bg-[#060606] text-volt-cream overflow-x-clip">
       <SiteNav />
       <main className="flex-1">
         <HeroVolt />

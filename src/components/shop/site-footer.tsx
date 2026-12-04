@@ -23,27 +23,27 @@ const COLUMNS = [
 
 export function SiteFooter() {
   return (
-    <footer className="mt-auto bg-volt-ink text-volt-cream">
+    <footer className="mt-auto bg-[#060606] border-t border-white/10 text-volt-cream">
       <div className="max-w-[1400px] mx-auto px-4 md:px-10 py-14 md:py-20 grid grid-cols-2 md:grid-cols-5 gap-10">
         {/* Marque */}
         <div className="col-span-2 md:col-span-2">
-          <svg viewBox="0 0 32 32" className="h-9 w-9 mb-4" aria-label="Logo VOLT" role="img">
-            <path
-              d="M5 8 L14 25 L27 5"
-              fill="none"
-              stroke="#ED5A28"
-              strokeWidth="4.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-          <p className="font-display uppercase text-3xl md:text-4xl leading-[0.9]">
-            Volt
-            <br />
-            Mobility
-          </p>
+          <div className="flex items-center gap-2.5 mb-4">
+            <svg viewBox="0 0 32 32" className="h-8 w-8" aria-hidden="true">
+              <path
+                d="M5 8 L14 25 L27 5"
+                fill="none"
+                stroke="#FD454C"
+                strokeWidth="4.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+            <p className="font-display uppercase text-2xl md:text-3xl leading-[0.9]">
+              Électrique<span className="text-[#FD454C]">Motors</span>
+            </p>
+          </div>
           <p className="mt-4 text-xs text-volt-cream/60 leading-relaxed max-w-xs">
-            Volt Mobility B.V. — Rotterdam, Pays-Bas. Conception et distribution
+            ÉlectriqueMotors B.V. — Rotterdam, Pays-Bas. Conception et distribution
             de vélos électriques certifiés EPAC pour le marché européen.
           </p>
         </div>
@@ -72,7 +72,7 @@ export function SiteFooter() {
       <div className="border-t border-volt-cream/10">
         <div className="max-w-[1400px] mx-auto px-4 md:px-10 py-5 flex flex-col md:flex-row items-center justify-between gap-3">
           <p className="text-[11px] text-volt-cream/50 order-2 md:order-1 text-center md:text-left">
-            © 2025 Volt Mobility B.V. · Prix TTC (TVA 20 % incluse) · CGV · Mentions légales ·
+            © 2025 ÉlectriqueMotors · Prix TTC (TVA 20 % incluse) · CGV · Mentions légales ·
             Confidentialité · Cookies
           </p>
           <p className="flex items-center gap-2 text-[11px] font-semibold text-volt-cream/70 order-1 md:order-2">
