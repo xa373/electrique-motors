@@ -5,10 +5,14 @@ import { motion } from "framer-motion";
 import { Menu, Search, ShoppingBag, User, X } from "lucide-react";
 import { toast } from "sonner";
 import { useCart } from "@/store/cart-store";
+import { BrandMark, LogoMark } from "./logo-mark";
 
-/* Navigation ÉlectriqueMotors — fond noir, texte crème, liens à gauche,
-   icônes carrées à droite. Sans wordmark dans l'entête : le grand titre
-   du héros incarne la marque. Le check+wordmark reste dans le menu mobile. */
+/* Navigation électrique motors — fond noir, texte crème, liens à gauche,
+   logo 3D au CENTRE (à la place du symbole V de la maquette), icônes
+   carrées à droite. Le décor de Noël est permanent (pas de toggle).
+   Perf : PAS de backdrop-blur sur mobile (re-floute chaque frame pendant
+   le défilement au-dessus de la scène animée) — fond semi-opaque simple,
+   le blur n'est conservé qu'au desktop. */
 
 const LINKS = [
   { label: "E-Bikes", href: "#collection" },
@@ -16,32 +20,6 @@ const LINKS = [
   { label: "Accessories", href: "#collection" },
   { label: "About", href: "#experience" },
 ];
-
-const RED = "#FD454C";
-
-function BrandMark() {
-  return (
-    <span className="flex items-center gap-2">
-      <svg
-        viewBox="0 0 34 30"
-        className="h-5 w-6 md:h-6 md:w-7"
-        aria-hidden="true"
-      >
-        <path
-          d="M6 14 L14 26 L29 4"
-          fill="none"
-          stroke={RED}
-          strokeWidth="5.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-      <span className="font-display uppercase leading-none tracking-wide text-white text-[15px] md:text-xl whitespace-nowrap">
-        Électrique<span style={{ color: RED }}>Motors</span>
-      </span>
-    </span>
-  );
-}
 
 export function SiteNav() {
   const [scrolled, setScrolled] = useState(false);
@@ -65,7 +43,7 @@ export function SiteNav() {
         transition={{ type: "spring", stiffness: 130, damping: 18 }}
         className={`fixed top-0 inset-x-0 z-[60] transition-all duration-300 ${
           scrolled
-            ? "bg-[#0d0d0d]/85 backdrop-blur-md border-b border-white/10 shadow-sm"
+            ? "bg-[#0d0d0d]/95 border-b border-white/10 shadow-sm md:bg-[#0d0d0d]/85 md:backdrop-blur-md"
             : "bg-transparent border-b border-transparent"
         }`}
       >
@@ -87,7 +65,7 @@ export function SiteNav() {
                 <li key={link.label}>
                   <a
                     href={link.href}
-                    className="text-[13.5px] font-medium tracking-wide text-white/90 hover:text-[#FD454C] transition-colors"
+                    className="text-[13.5px] font-medium tracking-wide text-white/90 hover:text-[#F70211] transition-colors"
                   >
                     {link.label}
                   </a>
@@ -96,9 +74,19 @@ export function SiteNav() {
             </ul>
           </div>
 
-          {/* Centre : lien d'accueil masqué (titre de marque retiré de l'entête) */}
-          <a href="#top" className="sr-only">
-            ÉlectriqueMotors — retour en haut
+          {/* Centre : logo 3D — mobile = monogramme seul (place limitée),
+              desktop = monogramme + mot-symbole */}
+          <a
+            href="#top"
+            aria-label="Électrique Motors — retour en haut"
+            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 transition-opacity hover:opacity-80"
+          >
+            <span className="flex md:hidden">
+              <LogoMark className="h-6 w-auto" />
+            </span>
+            <span className="hidden md:flex">
+              <BrandMark />
+            </span>
           </a>
 
           {/* Droite : icônes carrées */}
@@ -133,7 +121,7 @@ export function SiteNav() {
                   initial={{ scale: 0.5 }}
                   animate={{ scale: 1 }}
                   transition={{ type: "spring", stiffness: 400, damping: 15 }}
-                  className="absolute -top-1.5 -right-1.5 h-5 min-w-5 px-1 rounded-full bg-[#FD454C] text-white text-[10px] font-bold flex items-center justify-center border-2 border-[#060606]"
+                  className="absolute -top-1.5 -right-1.5 h-5 min-w-5 px-1 rounded-full bg-[#F70211] text-white text-[10px] font-bold flex items-center justify-center border-2 border-black"
                 >
                   {count}
                 </motion.span>
@@ -145,9 +133,9 @@ export function SiteNav() {
 
       {/* Menu mobile plein écran */}
       {menuOpen && (
-        <div className="fixed inset-0 z-[70] bg-[#060606] text-volt-cream flex flex-col md:hidden">
+        <div data-lenis-prevent className="fixed inset-0 z-[70] bg-[#060606] text-volt-cream flex flex-col md:hidden">
           <div className="flex items-center justify-between h-11 px-4 border-b border-volt-cream/10">
-            <BrandMark />
+            <BrandMark compact />
             <button
               onClick={() => setMenuOpen(false)}
               aria-label="Fermer le menu"
@@ -167,7 +155,7 @@ export function SiteNav() {
                 <a
                   href={link.href}
                   onClick={() => setMenuOpen(false)}
-                  className="block py-3 font-display text-4xl uppercase text-volt-cream hover:text-[#FD454C] transition-colors"
+                  className="block py-3 font-display text-4xl uppercase text-volt-cream hover:text-[#F70211] transition-colors"
                 >
                   {link.label}
                 </a>
@@ -175,7 +163,7 @@ export function SiteNav() {
             ))}
           </ul>
           <p className="px-8 pb-10 text-xs text-volt-cream/50">
-            ÉlectriqueMotors · Conforme EN 15194 · Garantie 2 ans · Livraison Europe
+            Électrique Motors · Garantie 2 ans · Livraison Europe
           </p>
         </div>
       )}

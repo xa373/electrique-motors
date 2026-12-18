@@ -5,6 +5,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   CheckCircle2,
+  CreditCard,
   Loader2,
   Lock,
   Minus,
@@ -26,6 +27,7 @@ export function CartDrawer() {
     useCart();
   const [form, setForm] = useState({ email: "", fullName: "", address: "" });
   const [submitting, setSubmitting] = useState(false);
+  const [stripeBusy, setStripeBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const subtotal = cartSubtotal(items);
@@ -64,6 +66,37 @@ export function CartDrawer() {
       toast.error(message);
     } finally {
       setSubmitting(false);
+    }
+  }
+
+  /* Paiement carte via Stripe Checkout — branche { items: [{ slug, qty }] } de /api/checkout. */
+  async function handleStripeCheckout() {
+    setError(null);
+    setStripeBusy(true);
+    try {
+      const res = await fetch("/api/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          items: items.map((i) => ({ slug: i.slug, qty: i.qty })),
+        }),
+      });
+      const data = await res.json();
+      if (res.status === 501 || data.configured === false) {
+        toast.info(
+          "Paiement Stripe pas encore activé — utilisez le bouton Commander, vous serez contacté."
+        );
+        return;
+      }
+      if (typeof data.url === "string") {
+        window.location.href = data.url;
+        return;
+      }
+      toast.error(data.error ?? "Erreur de connexion — réessayez.");
+    } catch {
+      toast.error("Erreur de connexion — réessayez.");
+    } finally {
+      setStripeBusy(false);
     }
   }
 
@@ -181,7 +214,7 @@ export function CartDrawer() {
                 </div>
 
                 {/* Articles */}
-                <div className="flex-1 overflow-y-auto volt-scrollbar px-5 py-4 space-y-3">
+                <div data-lenis-prevent className="flex-1 overflow-y-auto volt-scrollbar px-5 py-4 space-y-3">
                   <AnimatePresence initial={false}>
                     {items.map((item) => (
                       <motion.div
@@ -313,6 +346,19 @@ export function CartDrawer() {
                       {submitting ? "Traitement…" : `Commander — ${formatEur(subtotal + shipping)}`}
                     </button>
                   </form>
+                  <button
+                    type="button"
+                    onClick={handleStripeCheckout}
+                    disabled={submitting || stripeBusy}
+                    className="w-full flex items-center justify-center gap-2 border border-white/25 text-volt-cream text-sm font-semibold uppercase tracking-widest py-3.5 hover:bg-white hover:text-black transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+                  >
+                    {stripeBusy ? (
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                    ) : (
+                      <CreditCard className="h-4 w-4" />
+                    )}
+                    {stripeBusy ? "Redirection…" : "Payer par carte (Stripe)"}
+                  </button>
                 </div>
               </>
             )}

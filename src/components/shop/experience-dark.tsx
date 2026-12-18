@@ -5,7 +5,7 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Check } from "lucide-react";
 
-const CHIPS = ["EN 15194", "250 W NOMINAL", "25 KM/H", "CE", "UN 38.3"];
+const CHIPS = ["250 W NOMINAL", "25 KM/H", "SANS PERMIS", "GARANTIE 2 ANS", "LIVRAISON UE"];
 
 export function ExperienceDark() {
   const ref = useRef<HTMLDivElement>(null);
@@ -24,7 +24,8 @@ export function ExperienceDark() {
   return (
     <section
       id="experience"
-      className="relative bg-[#0d0c0a] text-volt-cream"
+      data-scene="experience"
+      className="relative text-volt-cream"
       aria-label="Expérience Volt"
     >
       <div ref={ref} className="relative h-[220vh]">
@@ -35,7 +36,7 @@ export function ExperienceDark() {
             className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] rounded-full opacity-25 blur-[120px]"
             style={{
               background:
-                "radial-gradient(circle, #FD454C 0%, rgba(253,69,76,0.3) 45%, transparent 70%)",
+                "radial-gradient(circle, #F70211 0%, rgba(247,2,17,0.3) 45%, transparent 70%)",
             }}
           />
 
@@ -45,13 +46,13 @@ export function ExperienceDark() {
           >
             <div className="absolute inset-0 border border-volt-cream/15 shadow-[0_60px_120px_-40px_rgba(253,69,76,0.3)] overflow-hidden">
               <Image
-                src="/products/experience-dark.jpg"
+                src="/products/experience-dark.webp"
                 alt="Volt Urban Fold — vélo pliant électrique de nuit en ville"
                 fill
                 sizes="(max-width: 768px) 90vw, 980px"
                 className="object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0d0c0a] via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent" />
             </div>
             {/* Étiquette flottante */}
             <div className="absolute -bottom-5 left-6 md:left-10 bg-volt-emerald text-white px-5 py-3 shadow-[6px_6px_0_0_rgba(234,229,220,0.15)]">
@@ -69,7 +70,7 @@ export function ExperienceDark() {
             className="relative z-10 mt-16 md:mt-20 text-center"
           >
             <p className="text-[11px] font-bold uppercase tracking-[0.35em] text-volt-emerald mb-4">
-              03 — L&apos;Expérience
+              04 — L&apos;Expérience
             </p>
             <h2 className="font-display uppercase leading-[0.9] text-[clamp(2.4rem,7vw,6rem)]">
               Né pour la ville.

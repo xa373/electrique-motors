@@ -32,6 +32,7 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # vercel
 .vercel
@@ -52,3 +53,14 @@ prompt
 server.log
 # Skills directory
 /skills/
+
+# Données locales — la DB est auto-seedée au premier démarrage
+db/*.db
+db/*.db-journal
+db/*.db-wal
+db/*.db-shm
+download/
+upload/
+.zcode-site/
+.zcode-site.json
+.zscripts/

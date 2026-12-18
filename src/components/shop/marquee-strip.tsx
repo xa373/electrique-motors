@@ -1,14 +1,14 @@
 "use client";
 
 const ITEMS = [
-  "CONFORME EN 15194",
-  "MOTEUR 250 W MAX",
   "ASSISTANCE 25 KM/H",
-  "MARQUAGE CE",
+  "MOTEUR 250 W",
   "GARANTIE 2 ANS",
   "TVA INCLUSE",
   "LIVRAISON EUROPE",
   "RETOURS 14 JOURS",
+  "PRIX TTC",
+  "SANS PERMIS NI IMMATRICULATION",
 ];
 
 export function MarqueeStrip() {

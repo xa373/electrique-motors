@@ -9,12 +9,15 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-display: var(--font-anton), "Arial Narrow", sans-serif;
-  /* Palette VOLT RIDER 2 — accent rouge corail de la référence */
+  /* Palette électrique motors — rouge signature + noir intense.
+     Variables globales : changer ces valeurs re-colore tout le site
+     (UI, scène de fond perspective, accents). */
   --color-volt-cream: #f4f1eb;
   --color-volt-cream-deep: #eae6de;
   --color-volt-paper: #fbfaf7;
-  --color-volt-emerald: #fd454c;
-  --color-volt-emerald-deep: #c22730;
+  --color-volt-red: #f70211;
+  --color-volt-emerald: #f70211;
+  --color-volt-emerald-deep: #a3020a;
   --color-volt-emerald-soft: #f98a90;
   --color-volt-mint: #fbe3e4;
   --color-volt-ink: #171717;
@@ -130,14 +133,33 @@
   }
   body {
     @apply bg-background text-foreground;
+    /* noir intense derrière la scène perspective (évite tout flash blanc) */
+    background-color: #000;
   }
-  html {
-    scroll-behavior: smooth;
-  }
+  /* PAS de scroll-behavior: smooth ici — Lenis gère l'interpolation
+     (un scroll-behavior CSS + Lenis = double lissage = à-coups). */
   ::selection {
     background: var(--color-volt-emerald);
     color: #fff;
   }
+}
+
+/* ------------------------------------------------------------------ */
+/* LENIS — défilement interpolé (desktop) ; classes officielles.       */
+/* Tactile = défilement natif (syncTouch désactivé, perf mobile).      */
+/* ------------------------------------------------------------------ */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 /* Bandeau défilant conformité UE */
@@ -156,6 +178,95 @@
 
 .volt-marquee-track:hover {
   animation-play-state: paused;
+}
+
+/* ------------------------------------------------------------------ */
+/* PERSPECTIVE SCENE — arrière-plan persistant (calque fixe)           */
+/* ------------------------------------------------------------------ */
+
+/* Poussière lumineuse : dérive lente vers le haut, scintillement.
+   Portée par des éléments HTML (hors SVG) : transform + opacity sont
+   composities par le GPU — le grand SVG de fond n'est PAS
+   re-rasterisé à chaque frame (jank éliminé). */
+@keyframes scene-dust {
+  0% {
+    transform: translate3d(0, 16px, 0);
+    opacity: 0.08;
+  }
+  35% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(0, -64px, 0);
+    opacity: 0;
+  }
+}
+
+.sc-dust-dot {
+  position: absolute;
+  border-radius: 9999px;
+  animation: scene-dust 10s linear infinite;
+  will-change: transform, opacity;
+}
+
+/* ------------------------------------------------------------------ */
+/* MOBILE — zoom caméra sur le MONDE de la scène (toutes les couches   */
+/* d'un coup) : mêmes proportions de profondeur qu'au desktop (bandes  */
+/* rouges et lignes au sol plus larges, horizon plus proche). Le zoom  */
+/* s'applique au SEUL calque d'arrière-plan, jamais au contenu.        */
+/* Origine calée sur le point de fuite (37,5 % / zone du sol).         */
+/* Perf : calque div promu en couche compositée (translateZ) — les     */
+/* SVG internes sont peints une seule fois, JAMAIS re-rastérisés.      */
+/* ------------------------------------------------------------------ */
+/* Racine de scène : isolée dans SA PROPRE couche compositée           */
+/* (translateZ) → pendant le défilement natif (mobile), le navigateur  */
+/* garde tout l'arrière-plan en cache GPU et ne le re-peint jamais —   */
+/* l'une des principales sources de jank sur iOS.                      */
+.sc-root {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+.sc-world {
+  transform-origin: 37.5% 74%;
+  will-change: transform;
+}
+/* Couches de scène : opacity + transform = propriétés compositées —
+   le contenu SVG n'est jamais re-peint pendant le défilement. */
+.sc-layer,
+.sc-stripes-layer {
+  will-change: opacity, transform;
+}
+.sc-dust-par {
+  will-change: transform;
+}
+.sc-dust {
+  will-change: opacity;
+}
+@media (max-width: 1023px) {
+  .sc-world {
+    transform: scale(1.24) translateZ(0);
+  }
+}
+@media (max-width: 767px) {
+  .sc-world {
+    transform: scale(1.44) translateZ(0);
+  }
+  /* Détails inutiles en petit écran : la grille fine et une partie de
+     la poussière sont masquées → moins de surface compositée. */
+  .sc-grid-r,
+  .sc-grid-b {
+    display: none;
+  }
+  .sc-dust-dot:nth-child(n + 9) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-dust-dot {
+    animation: none;
+    opacity: 0.5;
+  }
 }
 
 /* Scrollbar personnalisée */
@@ -180,4 +291,194 @@
 }
 .dark .volt-scrollbar::-webkit-scrollbar-thumb {
   background: rgba(255, 255, 255, 0.3);
+}
+
+/* ==================================================================
+   DÉCOR HIVER — animations (sapins, boules suspendues, guirlandes)
+   Décoration indépendante, désactivable via le toggle « décor hiver ».
+   ================================================================== */
+@keyframes ecm-sway {
+  0%,
+  100% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: rotate(1.5deg);
+  }
+}
+@keyframes ecm-sway-soft {
+  0%,
+  100% {
+    transform: rotate(-0.8deg);
+  }
+  50% {
+    transform: rotate(0.8deg);
+  }
+}
+@keyframes ecm-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+@keyframes ecm-breathe {
+  0%,
+  100% {
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.ecm-sway {
+  animation: ecm-sway 7s ease-in-out infinite;
+  will-change: transform;
+}
+.ecm-sway-soft {
+  animation: ecm-sway-soft 9s ease-in-out infinite;
+  will-change: transform;
+}
+.ecm-twinkle {
+  animation: ecm-twinkle 3s ease-in-out infinite;
+}
+.ecm-breathe {
+  animation: ecm-breathe 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ecm-sway,
+  .ecm-sway-soft,
+  .ecm-twinkle,
+  .ecm-breathe {
+    animation: none;
+  }
+}
+
+/* ==================================================================
+   INTRO MARQUE — scène « Netflix » 100 % CSS (rendue dans le HTML
+   serveur → visible dès la première peinture, avant l'hydratation).
+   Le JS n'ajoute que : passer l'intro, verrou du scroll, démontage.
+   La sortie est DOUBLÉE d'une animation CSS temporisée (bi-exit) :
+   même sans JS, l'overlay s'efface tout seul après ~7,2 s. Le JS
+   sort normalement plus tôt (moment de marque + préchargement des
+   visuels terminé → le héros apparaît d'un coup).
+   ================================================================== */
+.brand-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+  cursor: pointer;
+  /* Fallback no-JS : sortie automatique temporisée (plafond réseau
+     de 6 s + fondu) — le JS sort normalement bien avant. */
+  animation: bi-exit 0.72s ease-in-out 6.5s forwards;
+}
+/* Sortie pilotée par le client (skip ou fin) : la transition prime sur
+   le fill de l'animation CSS → même rendu, quel que soit le déclencheur. */
+.brand-intro--out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.7s ease-in-out, visibility 0s linear 0.7s;
+}
+@keyframes bi-exit {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+.bi-halo {
+  animation: bi-halo 1.4s ease-out both;
+}
+@keyframes bi-halo {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.bi-logo {
+  animation: bi-pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.14s both;
+}
+@keyframes bi-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.35) rotate(-14deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+.bi-flash {
+  animation: bi-flash 0.8s ease-out 0.18s both;
+}
+@keyframes bi-flash {
+  from {
+    opacity: 0.9;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+.bi-letter {
+  animation: bi-letter 0.4s ease-out both;
+}
+@keyframes bi-letter {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.bi-sweep {
+  animation: bi-sweep 1.05s cubic-bezier(0.65, 0, 0.35, 1) 1.15s both;
+}
+@keyframes bi-sweep {
+  from {
+    transform: translateX(-160%) skewX(-18deg);
+  }
+  to {
+    transform: translateX(320%) skewX(-18deg);
+  }
+}
+.bi-caption {
+  animation: bi-caption 0.6s ease-out 1.5s both;
+}
+@keyframes bi-caption {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.bi-line {
+  /* Barre de progression du préchargement : scaleX piloté par la
+     variable --bi-progress (JS de la scène d'intro). Sans JS, la
+     ligne reste amorcée à 12 % — s'achève visuellement pendant
+     l'animation de sortie. */
+  transform: scaleX(var(--bi-progress, 0.12));
+  transform-origin: left center;
+  transition: transform 0.35s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-intro {
+    display: none !important;
+  }
 }

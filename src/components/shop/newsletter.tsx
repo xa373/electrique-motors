@@ -20,14 +20,13 @@ export function NewsletterSection() {
   }
 
   return (
-    <section className="relative py-16 md:py-24 px-4 md:px-10 bg-volt-emerald overflow-hidden">
+    <section
+      data-scene="newsletter"
+      className="relative py-16 md:py-24 px-4 md:px-10 overflow-hidden"
+    > {/* fond transparent : la PerspectiveScene fait renaître les lignes rouges */}
       <div
         aria-hidden="true"
         className="absolute -left-20 -bottom-32 w-[420px] h-[420px] rounded-full bg-white/10 blur-2xl"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute right-10 -top-40 w-[380px] h-[380px] rounded-full bg-volt-ink/10 blur-xl"
       />
       <motion.div
         initial={{ opacity: 0, y: 30 }}
@@ -43,7 +42,7 @@ export function NewsletterSection() {
             le mouvement.
           </h2>
           <p className="mt-3 text-white/85 text-sm md:text-base max-w-md">
-            Nouveautés, éditions limitées et conseils de conformité UE — une
+            Nouveautés, éditions limitées et conseils d&apos;entretien — une
             fois par mois, jamais plus.
           </p>
         </div>

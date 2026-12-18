@@ -17,25 +17,30 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "ÉlectriqueMotors — E-Bikes conformes aux normes européennes",
+  title:
+    "électrique motors — Fat bikes, VTTAE, cargo, e-bikes pliants & accessoires",
   description:
-    "ÉlectriqueMotors : fat bikes, VTTAE et vélos pliants électriques certifiés CE / EN 15194. Moteurs 250 W, assistance coupée à 25 km/h, garantie 2 ans et livraison partout en Europe.",
+    "Boutique d'e-mobilité électrique motors : fat bikes tout-terrain, VTTAE, cargo longtail, e-bikes urbains et pliants — vélos EPAC, assistance coupée à 25 km/h, aucun permis ni immatriculation requis. Motos, dirt bikes et snow scooters vendus comme véhicules hors route (usage privé). Prix TTC TVA incluse, livraison Europe 48–72 h, garantie légale 2 ans.",
   keywords: [
-    "vélo électrique",
-    "fat bike",
-    "VTTAE",
+    "fat bike électrique 250W",
+    "VTTAE tout-suspendu",
+    "vélo cargo électrique longtail",
+    "e-bike assistance 25 km/h",
     "vélo pliant électrique",
-    "EN 15194",
-    "CE",
-    "EPAC",
-    "Europe",
+    "mini vélo pliant 16 pouces",
+    "clignotant vélo USB-C",
+    "lunettes connectées caméra",
+    "ANIIOKI A8 Pro Max",
+    "ENGWE X26",
+    "livraison Europe",
   ],
-  authors: [{ name: "ÉlectriqueMotors" }],
+  authors: [{ name: "électrique motors" }],
   openGraph: {
-    title: "ÉlectriqueMotors — Fat bikes conformes aux normes européennes",
+    title:
+      "électrique motors — Fat bikes, VTTAE, cargo, pliants & accessoires",
     description:
-      "Le fat bike électrique vert sauge, certifié EPAC pour l'Europe. Moteur 250 W, assistance 25 km/h, EN 15194.",
-    siteName: "ÉlectriqueMotors",
+      "Fat bikes tout-terrain, VTTAE, cargo longtail, e-bikes urbains et pliants — EPAC 25 km/h, aucun permis requis. Motos, dirt bikes et snow scooters hors route (usage privé). Prix TTC, livraison Europe 48–72 h, garantie légale 2 ans.",
+    siteName: "électrique motors",
     type: "website",
     locale: "fr_FR",
   },

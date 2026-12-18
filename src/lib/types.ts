@@ -1,10 +1,4 @@
 // Types partagés client pour les produits
-export interface ComplianceBadge {
-  code: string;
-  label: string;
-  detail: string;
-}
-
 export interface ProductSpec {
   label: string;
   value: string;
@@ -32,7 +26,6 @@ export interface Product {
   batterySpec: string;
   weightKg: number;
   stock: number;
-  compliance: ComplianceBadge[];
   specs: ProductSpec[];
   colors: ProductColor[];
   isHero: boolean;
@@ -41,7 +34,6 @@ export interface Product {
 export function parseProduct(raw: Record<string, unknown>): Product {
   return {
     ...(raw as unknown as Product),
-    compliance: safeParse<ComplianceBadge>(raw.compliance),
     specs: safeParse<ProductSpec>(raw.specs),
     colors: safeParse<ProductColor>(raw.colors),
   };

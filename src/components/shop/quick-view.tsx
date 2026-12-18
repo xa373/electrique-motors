@@ -5,7 +5,6 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import {
   BatteryCharging,
-  Check,
   Minus,
   Plus,
   ShieldCheck,
@@ -70,7 +69,7 @@ export function QuickView({ product, onClose }: { product: Product; onClose: () 
           <X className="h-4 w-4" />
         </button>
 
-        <div className="grid md:grid-cols-2 overflow-y-auto volt-scrollbar">
+        <div data-lenis-prevent className="grid md:grid-cols-2 overflow-y-auto volt-scrollbar">
           {/* Visuel */}
           <div className="relative bg-white/[0.05] min-h-[280px] md:min-h-[480px]">
             <motion.div
@@ -125,7 +124,15 @@ export function QuickView({ product, onClose }: { product: Product; onClose: () 
           <div className="p-6 md:p-8 flex flex-col gap-4">
             <div>
               <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-volt-emerald mb-2">
-                {product.category === "accessory" ? "Accessoire certifié" : "E-Bike certifié EPAC"}
+                {product.category === "accessory"
+                  ? "Accessoire"
+                  : product.category === "cargo"
+                    ? "Vélo cargo — assistance 25 km/h"
+                    : product.category === "moto"
+                      ? "Moto électrique — hors route"
+                      : product.category === "snow"
+                        ? "Snow scooter — hors route"
+                        : "E-Bike — assistance 25 km/h"}
               </p>
               <h3 className="font-display uppercase text-3xl md:text-4xl text-volt-cream leading-[0.95]">
                 {product.name}
@@ -165,12 +172,12 @@ export function QuickView({ product, onClose }: { product: Product; onClose: () 
               </div>
             )}
 
-            <p className="text-sm leading-relaxed text-white/70 max-h-28 overflow-y-auto volt-scrollbar pr-1">
+            <p data-lenis-prevent className="text-sm leading-relaxed text-white/70 max-h-28 overflow-y-auto volt-scrollbar pr-1">
               {product.description}
             </p>
 
             {/* Specs */}
-            <div className="border border-white/10 bg-white/[0.04] max-h-40 overflow-y-auto volt-scrollbar">
+            <div data-lenis-prevent className="border border-white/10 bg-white/[0.04] max-h-40 overflow-y-auto volt-scrollbar">
               <table className="w-full text-xs">
                 <tbody>
                   {product.specs.map((s) => (
@@ -183,20 +190,6 @@ export function QuickView({ product, onClose }: { product: Product; onClose: () 
                   ))}
                 </tbody>
               </table>
-            </div>
-
-            {/* Conformité UE */}
-            <div className="flex flex-wrap gap-1.5">
-              {product.compliance.map((c) => (
-                <span
-                  key={c.code}
-                  title={c.detail}
-                  className="flex items-center gap-1 bg-white/[0.06] border border-white/20 text-volt-cream text-[10px] font-bold tracking-wide px-2 py-1"
-                >
-                  <Check className="h-3 w-3 text-volt-emerald" strokeWidth={3} />
-                  {c.code}
-                </span>
-              ))}
             </div>
 
             {/* Quantité + CTA */}

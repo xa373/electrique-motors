@@ -16,8 +16,12 @@ import { QuickView } from "./quick-view";
 
 const FILTERS = [
   { id: "all", label: "Tout" },
-  { id: "fat", label: "Fat Bikes" },
+  { id: "fat", label: "Tout-terrain" },
+  { id: "city", label: "Urbains" },
   { id: "folding", label: "Pliants" },
+  { id: "cargo", label: "Cargo" },
+  { id: "moto", label: "Motos & Cross" },
+  { id: "snow", label: "Neige" },
   { id: "accessory", label: "Accessoires" },
 ];
 
@@ -92,7 +96,7 @@ function ProductCard({
         onMouseLeave={handleLeave}
         onClick={() => onQuickView(product)}
         style={{ rotateX, rotateY, transformPerspective: 1000, transformStyle: "preserve-3d" }}
-        className="group cursor-pointer bg-[#101010] border border-white/10 shadow-[0_1px_0_0_rgba(255,255,255,0.04)] hover:shadow-[0_24px_60px_-18px_rgba(253,69,76,0.3)] transition-shadow duration-300 will-change-transform"
+        className="group cursor-pointer bg-[#101010] border border-white/10 shadow-[0_1px_0_0_rgba(255,255,255,0.04)] hover:shadow-[0_24px_60px_-18px_rgba(253,69,76,0.3)] transition-shadow duration-300"
       >
         {/* Image */}
         <div className="relative aspect-[4/3] overflow-hidden bg-white/[0.04]">
@@ -112,11 +116,16 @@ function ProductCard({
           <div className="absolute top-3 left-3 flex gap-1.5">
             {product.motorPowerW > 0 ? (
               <span className="flex items-center gap-1 bg-white text-black text-[10px] font-bold tracking-wider px-2 py-1">
-                <Zap className="h-3 w-3 text-[#FD454C]" /> {product.motorPowerW} W
+                <Zap className="h-3 w-3 text-[#F70211]" /> {product.motorPowerW} W
               </span>
             ) : (
               <span className="flex items-center gap-1 bg-white text-black text-[10px] font-bold tracking-wider px-2 py-1">
-                <ShieldCheck className="h-3 w-3 text-[#FD454C]" /> CERTIFIÉ CE
+                <ShieldCheck className="h-3 w-3 text-[#F70211]" /> CERTIFIÉ CE
+              </span>
+            )}
+            {product.maxSpeedKmh > 25 && (
+              <span className="flex items-center gap-1 bg-[#F70211] text-white text-[10px] font-bold tracking-wider px-2 py-1">
+                <Gauge className="h-3 w-3" /> HORS ROUTE
               </span>
             )}
             {product.maxSpeedKmh > 0 && (
@@ -161,10 +170,17 @@ function ProductCard({
           </p>
 
           <div className="flex items-center gap-2 text-[11px] text-white/55">
-            <ShieldCheck className="h-3.5 w-3.5 text-volt-emerald shrink-0" />
+            <ShieldCheck
+              className={`h-3.5 w-3.5 shrink-0 ${
+                product.maxSpeedKmh > 25 ? "text-[#F70211]" : "text-volt-emerald"
+              }`}
+            />
             <span className="truncate">
-              {product.compliance.slice(0, 2).map((c) => c.code).join(" · ")}
-              {product.rangeKm > 0 && ` · ${product.rangeKm} km`}
+              {product.maxSpeedKmh > 25
+                ? "Véhicule hors route — usage privé uniquement"
+                : product.motorPowerW > 0
+                  ? `Assistance 25 km/h · jusqu'à ${product.rangeKm} km`
+                  : "Garantie 2 ans · TVA incluse"}
             </span>
           </div>
 
@@ -236,7 +252,11 @@ export function CollectionGrid() {
   );
 
   return (
-    <section id="collection" className="scroll-mt-20 relative py-20 md:py-28 px-4 md:px-10 bg-[#060606]">
+    <section
+      id="collection"
+      data-scene="collection"
+      className="scroll-mt-20 relative py-20 md:py-28 px-4 md:px-10"
+    > {/* fond transparent : la PerspectiveScene inverse rouge/noir derrière */}
       <div className="max-w-[1400px] mx-auto">
         {/* En-tête */}
         <motion.div
@@ -254,8 +274,11 @@ export function CollectionGrid() {
               La collection
             </h2>
             <p className="mt-3 max-w-lg text-sm md:text-base text-white/60">
-              De vrais vélos électriques, certifiés EPAC pour l&apos;Europe :
-              moteur 250 W nominal, assistance coupée à 25 km/h, marquage CE.
+              Fat bikes, VTTAE, cargo, pliants, motos et accessoires. Nos
+              vélos électriques (EPAC) coupent leur assistance à 25 km/h —
+              aucun permis ni immatriculation requis. Les motos, dirt bikes
+              et snow scooters sont des véhicules hors route, réservés à
+              l&apos;usage privé.
             </p>
           </div>
 
@@ -269,8 +292,8 @@ export function CollectionGrid() {
                 onClick={() => setFilter(f.id)}
                 className={`px-4 py-2 text-xs font-semibold uppercase tracking-widest border transition-all duration-200 ${
                   filter === f.id
-                    ? "bg-volt-emerald text-white border-volt-emerald"
-                    : "bg-transparent text-white/60 border-white/20 hover:border-white hover:text-white"
+                    ? "bg-white text-black border-white"
+                    : "bg-transparent text-white/70 border-white/30 hover:border-white hover:text-white"
                 }`}
               >
                 {f.label}
