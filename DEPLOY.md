@@ -23,7 +23,7 @@ commandes ci-dessous sont vérifiées contre ce dépôt (`package.json`,
 | Variable | Valeur | Note |
 |---|---|---|
 | `DATABASE_URL` | `file:/home/<utilisateur>/domains/<domaine>/data/volt.db` | **Recommandé : placer la DB hors du dossier de build** (survit aux redéploiements). Sinon fallback `file:./db/custom.db` (relatif à l'app). |
-| `NEXT_PUBLIC_SITE_URL` | `https://votre-domaine.com` | Utilisée par Stripe Checkout pour `success_url` / `cancel_url`. |
+| `NEXT_PUBLIC_SITE_URL` | `https://shop.électriquemotors.com` | Utilisée par Stripe Checkout pour `success_url` / `cancel_url`. |
 | `STRIPE_SECRET_KEY` | *(vide au départ)* | Voir section C. |
 | `NODE_ENV` | `production` | |
 
