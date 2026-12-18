@@ -10,10 +10,10 @@ commandes ci-dessous sont vérifiées contre ce dépôt (`package.json`,
 2. Autoriser l'accès, sélectionner le **repo** (`electrique-motors`) et la
    **branche `main`**.
 3. Framework / runtime : **Next.js** ; version **Node.js 20 ou 22** (Next 16).
-4. Installer les dépendances puis build : `bun install` puis `bun run build`
+4. Installer les dépendances puis build : `npm install` puis `npm run build`
    (script `build` = `next build` + copie du dossier `standalone`,
    `public` et `.next/static` — voir `package.json`).
-5. Démarrage : `bun run start` (lance `bun .next/standalone/server.js`,
+5. Démarrage : `npm start` (lance `node .next/standalone/server.js`,
    écoute sur le port 3000 de l'app).
 6. À chaque `git push` sur `main` : **build + restart automatiques** — aucune
    action manuelle nécessaire.
@@ -22,8 +22,8 @@ commandes ci-dessous sont vérifiées contre ce dépôt (`package.json`,
 
 | Variable | Valeur | Note |
 |---|---|---|
-| `DATABASE_URL` | `file:/home/<utilisateur>/domains/<domaine>/data/volt.db` | **Recommandé : placer la DB hors du dossier de build** (survit aux redéploiements). Sinon fallback `file:./db/custom.db` (relatif à l'app). |
-| `NEXT_PUBLIC_SITE_URL` | `https://shop.électriquemotors.com` | Utilisée par Stripe Checkout pour `success_url` / `cancel_url`. |
+| `DATABASE_URL` | `file:/home/<utilisateur>/domains/<domaine>/data/volt.db` | **Recommandé : chemin ABSOLU hors du dossier de build** (survit aux redéploiements — sinon commandes perdues). Remplacer `<utilisateur>`/`<domaine>` par le chemin réel de l'app (l'agent Hostinger le connaît ; créer le dossier `data/` si besoin). |
+| `NEXT_PUBLIC_SITE_URL` | `https://shop.xn--lectriquemotors-9mb.com` | Forme **punycode** de `shop.électriquemotors.com` — l'API Stripe exige des URLs ASCII pour `success_url` / `cancel_url` (le navigateur affiche le domaine accentué normal). |
 | `STRIPE_SECRET_KEY` | *(vide au départ)* | Voir section C. |
 | `NODE_ENV` | `production` | |
 
@@ -56,7 +56,7 @@ commandes ci-dessous sont vérifiées contre ce dépôt (`package.json`,
 - **Diagnostic** : `GET /api/health` renvoie `ok`, le nombre de produits,
   l'état de `DATABASE_URL` (`set`/`MISSING`) et un diagnostic Prisma —
   utiliser cette route pour valider le déploiement.
-- Pour reconstruire le schéma si besoin : `bun run db:push`
+- Pour reconstruire le schéma si besoin : `npm run db:push`
   (Prisma `db push`).
 
 ## E. Hygiène Git
