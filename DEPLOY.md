@@ -11,8 +11,9 @@ commandes ci-dessous sont vérifiées contre ce dépôt (`package.json`,
    **branche `main`**.
 3. Framework / runtime : **Next.js** ; version **Node.js 20 ou 22** (Next 16).
 4. Installer les dépendances puis build : `npm install` puis `npm run build`
-   (script `build` = `next build` + copie du dossier `standalone`,
-   `public` et `.next/static` — voir `package.json`).
+   (script `build` = `next build --webpack` — Turbopack impossible sur le
+   bac à sable Hostinger : workers PostCSS bloqués — puis copie du dossier
+   `standalone`, `public` et `.next/static` — voir `package.json`).
 5. Démarrage : `npm start` (lance `node .next/standalone/server.js`,
    écoute sur le port 3000 de l'app).
 6. À chaque `git push` sur `main` : **build + restart automatiques** — aucune
