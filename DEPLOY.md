@@ -24,9 +24,15 @@ commandes ci-dessous sont vérifiées contre ce dépôt (`package.json`,
 | Variable | Valeur | Note |
 |---|---|---|
 | `DATABASE_URL` | `file:/home/<utilisateur>/domains/<domaine>/data/volt.db` | **Recommandé : chemin ABSOLU hors du dossier de build** (survit aux redéploiements — sinon commandes perdues). Remplacer `<utilisateur>`/`<domaine>` par le chemin réel de l'app (l'agent Hostinger le connaît ; créer le dossier `data/` si besoin). |
-| `NEXT_PUBLIC_SITE_URL` | `https://shop.xn--lectriquemotors-9mb.com` | Forme **punycode** de `shop.électriquemotors.com` — l'API Stripe exige des URLs ASCII pour `success_url` / `cancel_url` (le navigateur affiche le domaine accentué normal). |
+| `NEXT_PUBLIC_SITE_URL` | `https://xn--lectriquemotors-9mb.com` | Forme **punycode** du domaine principal `électriquemotors.com` — l'API Stripe exige des URLs ASCII pour `success_url` / `cancel_url` (le navigateur affiche le domaine accentué normal). |
 | `STRIPE_SECRET_KEY` | *(vide au départ)* | Voir section C. |
 | `NODE_ENV` | `production` | |
+
+**Architecture domaines** : la boutique principale est servie sur
+`électriquemotors.com` ; le sous-domaine `shop.électriquemotors.com`
+redirige en **301** vers le principal. La base SQLite est unique et
+doit vivre **hors des dossiers de build** (partagée par les apps) :
+`file:/home/<utilisateur>/domains/<domaine-principal>/data/volt.db`.
 
 ⚠️ `DATABASE_URL` alimente directement le datasource Prisma
 (`prisma/schema.prisma` → `url = env("DATABASE_URL")`).
